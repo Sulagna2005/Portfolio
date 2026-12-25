@@ -1,0 +1,1100 @@
+/* =========================================================
+   01. RESPONSIVE HERO INTRODUCTION
+   ========================================================= */
+
+.hero-wrap {
+  position: relative;
+  container-type: inline-size;
+}
+
+.hero-intro {
+  position: relative;
+
+  width: 60%;
+
+  padding-top: 5%;
+  padding-bottom: 2%;
+
+  z-index: 1;
+}
+
+.hero-intro h1 {
+  margin: 0;
+
+  font-family: var(--font-hero), Georgia, serif;
+  font-weight: 800;
+
+  font-size: 6cqw;
+  line-height: 1.05;
+
+  letter-spacing: -0.065em;
+
+  color: var(--card-text);
+}
+
+.hero-intro h1 span {
+  display: block;
+
+  font: inherit;
+  letter-spacing: inherit;
+
+  white-space: nowrap;
+}
+
+.role {
+  margin: 18px 0 8px;
+
+  font-size: clamp(14px, 2cqw, 26px);
+  font-weight: 650;
+
+  line-height: 1.4;
+  letter-spacing: -0.035em;
+
+  color: var(--card-text);
+}
+
+.hero-description {
+  margin: 0;
+
+  font-size: clamp(12px, 1.65cqw, 20px);
+  font-weight: 500;
+
+  line-height: 1.6;
+
+  color: var(--card-muted);
+}
+
+/* =========================================================
+   02. RESPONSIVE PORTRAIT ALIGNMENT
+   ========================================================= */
+
+.portrait-frame {
+  position: absolute;
+
+  top: 0cqw;
+  right: 85px;
+  bottom: 0;
+
+  width: 40%;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  overflow: visible;
+
+  pointer-events: none;
+
+  z-index: 2;
+}
+
+.portrait {
+  position: absolute;
+
+  bottom: 0;
+  left: 50%;
+
+  width: 210%;
+  height: 185%;
+
+  max-width: none;
+
+  transform: translateX(-50%);
+
+  object-fit: contain;
+  object-position: center bottom;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+/* =========================================================
+   03. AVAILABILITY BADGE
+   ========================================================= */
+
+.availability-badge {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+
+  gap: 10px;
+
+  width: fit-content;
+
+  margin-bottom: 22px;
+  padding: 8px 15px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(132, 97, 38, 0.32);
+  border-radius: 10px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.5),
+    rgba(255, 255, 255, 0.12)
+  );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+
+  color: #58431f;
+
+  font-family: var(--font-code), monospace;
+  font-size: clamp(10px, 0.95cqw, 13px);
+  font-weight: 500;
+
+  text-transform: uppercase;
+  text-decoration: none;
+  letter-spacing: 0.1em;
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.availability-badge:hover {
+  transform: translateY(-3px);
+
+  border-color: #b38b49;
+
+  box-shadow:
+    0 5px 20px rgba(169, 123, 43, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.availability-dot {
+  position: relative;
+
+  width: 8px;
+  height: 8px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #54896e;
+
+  box-shadow:
+    0 0 7px rgba(84, 137, 110, 0.45);
+}
+
+.availability-dot::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  border-radius: 50%;
+
+  background: #54896e;
+
+  animation: availabilityPulse 2.4s ease-out infinite;
+}
+
+@keyframes availabilityPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+
+  75%,
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+/* =========================================================
+   04. TERMINAL
+   ========================================================= */
+
+.editor {
+  min-width: 0;
+
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.055),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at bottom left,
+      rgba(197, 153, 73, 0.075),
+      transparent 65%
+    ),
+    linear-gradient(
+      115deg,
+      #0d0d0f,
+      #171719
+    );
+
+  border: 1px solid #39393d;
+  border-bottom: none;
+
+  border-radius: 17px 17px 0 0;
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.editor-header {
+  display: flex;
+  align-items: center;
+
+  gap: 26px;
+
+  height: 48px;
+  padding: 0 24px;
+
+  border-bottom: 1px solid #353538;
+  border-radius: 16px 16px 0 0;
+
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.editor-controls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.editor-controls span {
+  display: block;
+
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+}
+
+.editor-controls span:nth-child(1) {
+  background: #e8c991;
+}
+
+.editor-controls span:nth-child(2) {
+  background: #aa8c5d;
+}
+
+.editor-controls span:nth-child(3) {
+  background: #625746;
+}
+
+.editor-tab {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  height: 100%;
+  padding: 0 18px;
+
+  background: rgba(0, 0, 0, 0.18);
+
+  border-bottom: 2px solid var(--champagne);
+
+  font-family: var(--font-code), monospace;
+  font-size: 13px;
+
+  color: #f4f4f4;
+}
+
+.tsx-icon {
+  font-size: 11px;
+  font-weight: 500;
+
+  color: #79b8ff;
+}
+
+/* =========================================================
+   05. SYNTAX-HIGHLIGHTED CODE
+   ========================================================= */
+
+.editor-code {
+  position: relative;
+
+  width: 57%;
+  height: clamp(130px, 13cqw, 190px);
+
+  margin: 20px 3.5%;
+
+  overflow: hidden;
+
+  mask-image: linear-gradient(
+    to bottom,
+    black 65%,
+    transparent 100%
+  );
+}
+
+.editor-code pre {
+  margin: 0;
+  padding: 0;
+
+  overflow: hidden;
+
+  background: transparent !important;
+
+  font-family: var(--font-code), monospace;
+  font-size: clamp(11px, 1.1cqw, 16px);
+
+  line-height: 1.8;
+
+  counter-reset: line;
+}
+
+.editor-code code {
+  font-family: inherit;
+}
+
+.editor-code .line::before {
+  counter-increment: line;
+  content: counter(line);
+
+  display: inline-block;
+
+  width: 2.5em;
+  margin-right: 1.5em;
+
+  text-align: right;
+
+  color: #727277;
+
+  user-select: none;
+}
+
+/* =========================================================
+   06. ACTION PANEL
+   ========================================================= */
+
+.hero-panel {
+  position: relative;
+
+  width: 60%;
+
+  padding: 0 0 3.5% 3.5%;
+
+  z-index: 3;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-bottom: 24px;
+}
+
+/* =========================================================
+   07. ACTION BUTTONS
+   ========================================================= */
+
+.hero-button {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  padding: 13px 19px;
+
+  overflow: hidden;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  font-size: clamp(12px, 1.1cqw, 16px);
+  font-weight: 750;
+
+  white-space: nowrap;
+  text-decoration: none;
+
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.hero-primary {
+  color: #19140d;
+
+  background: linear-gradient(
+    145deg,
+    #f5e0b9,
+    #e8c991 50%,
+    #d6ad6b
+  );
+
+  border-color: rgba(255, 238, 203, 0.45);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.hero-secondary {
+  color: #f3eee5;
+
+  background: rgba(255, 255, 255, 0.025);
+
+  border-color: rgba(232, 201, 145, 0.38);
+}
+
+.hero-button::before {
+  content: "";
+
+  position: absolute;
+
+  top: -50%;
+  left: 0;
+
+  width: 40%;
+  height: 200%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+
+  transform: translateX(-200%) skewX(-24deg);
+
+  pointer-events: none;
+}
+
+.hero-button:hover::before {
+  animation: heroButtonShine 0.7s ease;
+}
+
+@keyframes heroButtonShine {
+  from {
+    transform: translateX(-200%) skewX(-24deg);
+  }
+
+  to {
+    transform: translateX(350%) skewX(-24deg);
+  }
+}
+
+.hero-primary:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 8px 25px rgba(232, 201, 145, 0.24);
+}
+
+.hero-secondary:hover {
+  transform: translateY(-3px);
+
+  background: var(--champagne);
+  border-color: var(--champagne);
+
+  color: #19140d;
+
+  box-shadow:
+    0 8px 25px rgba(232, 201, 145, 0.16);
+}
+
+.hero-button:active {
+  transform: scale(0.96);
+}
+
+.button-arrow,
+.download-arrow {
+  display: inline-block;
+
+  font-size: 1.15em;
+
+  transition:
+    transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.hero-primary:hover .button-arrow {
+  transform: translateX(5px);
+}
+
+.hero-secondary:hover .download-arrow {
+  transform: translateY(4px);
+}
+
+/* =========================================================
+   08. GITHUB AND LINKEDIN
+   ========================================================= */
+
+.hero-social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  padding: 10px 4px;
+
+  color: #dedbd5;
+
+  font-family: var(--font-code), monospace;
+  font-size: clamp(11px, 1cqw, 14px);
+  font-weight: 500;
+
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.hero-social svg,
+.hero-social span {
+  flex-shrink: 0;
+
+  transition:
+    transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.hero-social:hover {
+  color: var(--champagne);
+}
+
+.hero-social:hover svg {
+  transform: translateY(-3px) scale(1.12);
+}
+
+.hero-social:hover span {
+  transform: translate(3px, -3px);
+}
+
+/* =========================================================
+   09. HERO STATISTICS
+   ========================================================= */
+
+.hero-stats {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 13px;
+}
+
+.hero-stat-card {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+  justify-content: center;
+
+  gap: 6px;
+
+  min-width: 0;
+
+  padding: 17px 18px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(232, 201, 145, 0.19);
+  border-radius: 13px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.07),
+      rgba(255, 255, 255, 0.015) 65%
+    ),
+    rgba(15, 15, 16, 0.65);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 6px 16px rgba(0, 0, 0, 0.12);
+
+  cursor: default;
+
+  transition:
+    transform 0.45s cubic-bezier(0.2, 1.35, 0.4, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.hero-stat-card::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+
+  background: radial-gradient(
+    ellipse at top left,
+    rgba(232, 201, 145, 0.14),
+    transparent 75%
+  );
+
+  opacity: 0;
+
+  transition: opacity 0.4s ease;
+
+  pointer-events: none;
+}
+
+.hero-stat-card::after {
+  content: "";
+
+  position: absolute;
+
+  top: -60%;
+  left: 0;
+
+  width: 45%;
+  height: 220%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 236, 200, 0.14),
+    transparent
+  );
+
+  transform: translateX(-180%) skewX(-22deg);
+
+  pointer-events: none;
+}
+
+.hero-stat-value {
+  display: inline-block;
+
+  font-family: var(--font-body), Arial, sans-serif;
+  font-size: clamp(20px, 2.1cqw, 32px);
+  font-weight: 800;
+
+  font-variant-numeric: tabular-nums;
+
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+
+  white-space: nowrap;
+
+  color: #f5f2ec;
+
+  transform-origin: left center;
+
+  transition:
+    color 0.35s ease,
+    transform 0.4s cubic-bezier(0.2, 1.4, 0.4, 1),
+    text-shadow 0.35s ease;
+}
+
+.hero-achievement .hero-stat-value {
+  color: var(--champagne);
+}
+
+.hero-stat-label {
+  font-family: var(--font-code), monospace;
+  font-size: clamp(9px, 0.78cqw, 12px);
+  font-weight: 500;
+
+  line-height: 1.5;
+
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+
+  color: #aaa6a0;
+
+  transition: color 0.35s ease;
+}
+
+/* =========================================================
+   10. STATISTICS HOVER ANIMATIONS
+   ========================================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-stat-card:hover {
+    transform: translateY(-6px);
+
+    border-color: rgba(232, 201, 145, 0.65);
+
+    box-shadow:
+      0 12px 28px rgba(0, 0, 0, 0.28),
+      0 0 24px rgba(232, 201, 145, 0.09),
+      inset 0 1px 0 rgba(255, 255, 255, 0.13);
+  }
+
+  .hero-stat-card:hover::before {
+    opacity: 1;
+  }
+
+  .hero-stat-card:hover::after {
+    animation: statisticShine 0.85s ease;
+  }
+
+  .hero-stat-card:hover .hero-stat-value {
+    transform: scale(1.09);
+
+    color: var(--champagne-light);
+
+    text-shadow:
+      0 3px 18px rgba(232, 201, 145, 0.25);
+  }
+
+  .hero-stat-card:hover .hero-stat-label {
+    color: var(--champagne);
+  }
+}
+
+@keyframes statisticShine {
+  from {
+    transform: translateX(-180%) skewX(-22deg);
+  }
+
+  to {
+    transform: translateX(330%) skewX(-22deg);
+  }
+}
+
+/* =========================================================
+   11. SMALLER LAPTOPS
+   ========================================================= */
+
+@container (max-width: 1150px) {
+  .hero-actions {
+    gap: 10px;
+  }
+
+  .hero-button {
+    padding: 12px 15px;
+  }
+
+  .hero-social {
+    gap: 5px;
+  }
+
+  .hero-stat-card {
+    padding: 15px 13px;
+  }
+
+  .hero-stats {
+    gap: 10px;
+  }
+}
+
+/* =========================================================
+   12. TABLETS
+   ========================================================= */
+
+@container (max-width: 900px) {
+  .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .hero-button {
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+
+  .hero-social {
+    font-size: 12px;
+  }
+
+  .editor-code {
+    height: 135px;
+  }
+
+  .hero-stat-card {
+    padding: 13px 10px;
+  }
+
+  .hero-stat-label {
+    font-size: 9px;
+    letter-spacing: 0.03em;
+  }
+
+  .portrait-frame {
+    right: 0;
+  }
+}
+
+/* =========================================================
+   13. MOBILE SPLIT HERO
+   ========================================================= */
+
+@media (max-width: 650px) {
+  .hero-wrap {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+  }
+
+  .hero-intro {
+    grid-column: 1;
+    grid-row: 1;
+
+    width: 60%;
+
+    padding-top: 8%;
+    padding-bottom: 3%;
+  }
+
+  .availability-badge {
+    gap: 6px;
+
+    margin-bottom: 15px;
+    padding: 6px 9px;
+
+    font-size: clamp(8px, 2.1cqw, 10px);
+
+    letter-spacing: 0.06em;
+
+    border-radius: 8px;
+  }
+
+  .availability-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .hero-intro h1 {
+    font-size: 6cqw;
+    line-height: 1.05;
+  }
+
+  .role {
+    margin: 10px 0 7px;
+
+    font-size: clamp(13px, 3.6cqw, 17px);
+
+    line-height: 1.35;
+  }
+
+  .hero-description {
+    font-size: clamp(11px, 3cqw, 14px);
+
+    line-height: 1.5;
+  }
+
+  /* Responsive portrait */
+
+  .portrait-frame {
+    grid-column: 1;
+    grid-row: 1 / 4;
+
+    top: 0;
+    right: 0;
+    bottom: 0;
+
+    width: 40%;
+  }
+
+  .portrait {
+    width: 200%;
+    height: 176%;
+  }
+
+  /* Mobile terminal */
+
+  .editor {
+    display: contents;
+  }
+
+  .editor-header {
+    grid-column: 1;
+    grid-row: 2;
+
+    height: 34px;
+
+    gap: 14px;
+    padding: 0 12px;
+
+    background: #202022;
+
+    border-radius: 12px 12px 0 0;
+  }
+
+  .editor-controls {
+    gap: 4px;
+  }
+
+  .editor-controls span {
+    width: 7px;
+    height: 7px;
+  }
+
+  .editor-tab {
+    gap: 5px;
+
+    padding: 0 8px;
+
+    font-size: 10px;
+  }
+
+  .tsx-icon {
+    font-size: 9px;
+  }
+
+  .editor-code {
+    grid-column: 1;
+    grid-row: 3;
+
+    width: 100%;
+    height: 145px;
+
+    margin: 0;
+    padding: 12px 3%;
+
+    background: #101011;
+
+    mask-image: none;
+  }
+
+  .editor-code pre {
+    width: 60%;
+
+    font-size: clamp(8px, 2.3cqw, 11px);
+
+    line-height: 1.7;
+
+    mask-image: linear-gradient(
+      to bottom,
+      black 65%,
+      transparent 100%
+    );
+
+    height: 100%;
+  }
+
+  .editor-code .line::before {
+    width: 1.8em;
+    margin-right: 0.8em;
+  }
+
+  /* Mobile actions */
+
+  .hero-panel {
+    grid-column: 1;
+    grid-row: 4;
+
+    width: 100%;
+
+    padding: 15px 4% 22px;
+
+    background: linear-gradient(
+      135deg,
+      #151516,
+      #101011
+    );
+
+    border-top: 1px solid rgba(232, 201, 145, 0.12);
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+
+    margin-bottom: 16px;
+  }
+
+  .hero-button {
+    padding: 12px 5px;
+
+    gap: 5px;
+
+    font-size: clamp(10px, 3cqw, 14px);
+
+    border-radius: 8px;
+  }
+
+  .hero-social {
+    padding: 8px 3px;
+    font-size: 12px;
+  }
+
+  .hero-social svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* Mobile statistics */
+
+  .hero-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 7px;
+  }
+
+  .hero-stat-card {
+    align-items: center;
+
+    gap: 5px;
+
+    padding: 13px 4px;
+
+    border-radius: 10px;
+
+    text-align: center;
+  }
+
+  .hero-stat-value {
+    font-size: clamp(16px, 5cqw, 24px);
+
+    transform-origin: center;
+  }
+
+  .hero-stat-label {
+    font-size: clamp(7px, 2cqw, 10px);
+
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* =========================================================
+   14. REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .availability-dot::after,
+  .hero-button::before,
+  .hero-stat-card::after {
+    animation: none !important;
+  }
+
+  .availability-badge,
+  .hero-button,
+  .hero-social,
+  .hero-social svg,
+  .hero-social span,
+  .hero-stat-card,
+  .hero-stat-value,
+  .hero-stat-label,
+  .button-arrow,
+  .download-arrow {
+    transition: none;
+  }
+
+  .availability-badge:hover,
+  .hero-button:hover,
+  .hero-stat-card:hover,
+  .hero-stat-card:hover .hero-stat-value,
+  .hero-social:hover svg,
+  .hero-social:hover span {
+    transform: none;
+  }
+}

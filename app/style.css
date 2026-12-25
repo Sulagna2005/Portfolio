@@ -1,0 +1,1889 @@
+@import "tailwindcss";
+
+/* =========================================================
+   01. GLOBAL VARIABLES
+   ========================================================= */
+
+:root {
+  --gold: #80591e;
+  --champagne: #e8c991;
+  --champagne-light: #f5dfb6;
+
+  --card-radius: 26px;
+  --card-gap: 26px;
+
+  --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.045' filter='url(%23noise)'/%3E%3C/svg%3E");
+
+  --hollow-sparkles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='220' viewBox='0 0 240 220'%3E%3Cg fill='none' stroke='%23b78d49' stroke-width='1.1'%3E%3Cpath d='M38 22 Q40 38 54 40 Q40 42 38 58 Q36 42 22 40 Q36 38 38 22Z'/%3E%3Cpath d='M154 67 Q156 78 166 80 Q156 82 154 93 Q152 82 142 80 Q152 78 154 67Z'/%3E%3Cpath d='M83 145 Q86 166 104 169 Q86 172 83 193 Q80 172 62 169 Q80 166 83 145Z'/%3E%3Cpath d='M207 155 Q208 162 215 163 Q208 164 207 171 Q206 164 199 163 Q206 162 207 155Z'/%3E%3Ccircle cx='110' cy='35' r='2'/%3E%3Ccircle cx='32' cy='116' r='1.8'/%3E%3Ccircle cx='182' cy='201' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+
+  --sparkles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='220'%3E%3Cg fill='%23d9b879'%3E%3Cpath d='M36 20 Q38 32 48 34 Q38 36 36 48 Q34 36 24 34 Q34 32 36 20Z'/%3E%3Cpath d='M165 88 Q166 95 173 96 Q166 97 165 104 Q164 97 157 96 Q164 95 165 88Z'/%3E%3Cpath d='M90 157 Q92 167 101 169 Q92 171 90 181 Q88 171 79 169 Q88 167 90 157Z'/%3E%3Ccircle cx='112' cy='28' r='1.3'/%3E%3Ccircle cx='37' cy='128' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+
+  scroll-behavior: smooth;
+  scroll-padding-bottom: 90px;
+}
+
+/* =========================================================
+   02. GLOBAL STYLING
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: #030304;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+
+  margin: 0;
+  min-height: 100vh;
+
+  overflow-x: hidden;
+
+  background: #030304;
+  color: #f5f2ec;
+
+  font-family: var(--font-body), Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--champagne);
+  color: #101010;
+}
+
+a,
+button,
+summary {
+  cursor: pointer;
+}
+
+a,
+button {
+  transition:
+    color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 5px;
+}
+
+/* =========================================================
+   03. DEEP SPACE BACKGROUND
+   ========================================================= */
+
+.galaxy-background {
+  position: fixed;
+  inset: 0;
+
+  z-index: -1;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse 55% 65% at 8% 20%,
+      #100b14,
+      transparent 85%
+    ),
+    radial-gradient(
+      ellipse 50% 65% at 95% 80%,
+      #100e15,
+      transparent 85%
+    ),
+    #020203;
+}
+
+.nebula {
+  position: absolute;
+  inset: -20%;
+
+  pointer-events: none;
+  will-change: transform;
+}
+
+.nebula-primary {
+  background:
+    radial-gradient(
+      ellipse 32% 48% at 16% 38%,
+      rgba(87, 42, 103, 0.21),
+      transparent 80%
+    ),
+    radial-gradient(
+      ellipse 35% 40% at 78% 25%,
+      rgba(69, 48, 100, 0.17),
+      transparent 80%
+    ),
+    radial-gradient(
+      ellipse 40% 36% at 84% 85%,
+      rgba(111, 69, 34, 0.12),
+      transparent 85%
+    );
+
+  animation: nebulaDrift 48s ease-in-out infinite alternate;
+}
+
+.nebula-secondary {
+  background:
+    radial-gradient(
+      ellipse 32% 38% at 10% 80%,
+      rgba(122, 78, 45, 0.13),
+      transparent 85%
+    ),
+    radial-gradient(
+      ellipse 32% 45% at 86% 50%,
+      rgba(85, 36, 66, 0.15),
+      transparent 85%
+    );
+
+  animation:
+    nebulaDrift 65s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes nebulaDrift {
+  from {
+    transform: translate3d(-2%, -2%, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(4%, 3%, 0) scale(1.12);
+  }
+}
+
+/* =========================================================
+   04. MOVING STARS
+   ========================================================= */
+
+.stars {
+  position: absolute;
+
+  inset: calc(-1 * var(--tile));
+
+  background-repeat: repeat;
+  background-size: var(--tile) var(--tile);
+
+  pointer-events: none;
+
+  will-change: transform, opacity;
+}
+
+.stars-small {
+  --tile: 310px;
+
+  background-image:
+    radial-gradient(1px 1px at 12px 24px, #fff, transparent),
+    radial-gradient(1px 1px at 58px 92px, #fff, transparent),
+    radial-gradient(1px 1px at 105px 48px, #fff, transparent),
+    radial-gradient(1px 1px at 164px 18px, #fff, transparent),
+    radial-gradient(1px 1px at 220px 76px, #fff, transparent),
+    radial-gradient(1px 1px at 275px 32px, #fff, transparent),
+    radial-gradient(1px 1px at 34px 171px, #fff, transparent),
+    radial-gradient(1px 1px at 94px 135px, #fff, transparent),
+    radial-gradient(1px 1px at 155px 205px, #fff, transparent),
+    radial-gradient(1px 1px at 260px 156px, #fff, transparent),
+    radial-gradient(1px 1px at 205px 245px, #fff, transparent),
+    radial-gradient(1px 1px at 73px 277px, #fff, transparent),
+    radial-gradient(1px 1px at 135px 292px, #fff, transparent),
+    radial-gradient(1px 1px at 285px 275px, #fff, transparent),
+    radial-gradient(1px 1px at 19px 238px, #fff, transparent);
+
+  animation:
+    starMovement 110s linear infinite,
+    twinkle 8s ease-in-out infinite alternate;
+}
+
+.stars-medium {
+  --tile: 430px;
+
+  background-image:
+    radial-gradient(1.7px 1.7px at 35px 47px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 126px 118px, #fff, transparent),
+    radial-gradient(1.6px 1.6px at 256px 65px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 380px 145px, #fff, transparent),
+    radial-gradient(1.7px 1.7px at 68px 289px, #fff4df, transparent),
+    radial-gradient(1.5px 1.5px at 180px 341px, #fff, transparent),
+    radial-gradient(1.6px 1.6px at 310px 236px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 390px 377px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 210px 195px, #fff, transparent);
+
+  animation:
+    starMovement 85s linear infinite,
+    twinkle 6s ease-in-out infinite alternate-reverse;
+}
+
+.stars-large {
+  --tile: 580px;
+
+  background-image:
+    radial-gradient(3px 3px at 75px 120px, #fff, transparent),
+    radial-gradient(2px 2px at 310px 65px, #fff, transparent),
+    radial-gradient(2.5px 2.5px at 490px 240px, #fff0d5, transparent),
+    radial-gradient(2px 2px at 170px 430px, #fff, transparent),
+    radial-gradient(3px 3px at 415px 510px, #fff, transparent);
+
+  animation:
+    starMovement 65s linear infinite,
+    twinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes starMovement {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(
+      var(--tile),
+      calc(-1 * var(--tile)),
+      0
+    );
+  }
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.45;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   05. PORTFOLIO CONTAINER
+   ========================================================= */
+
+.portfolio-container {
+  width: calc(100% - 10cm);
+  max-width: 1600px;
+
+  margin: 0 auto;
+  padding: 30px 0 100px;
+}
+
+main {
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr);
+
+  gap: var(--card-gap);
+}
+
+.wrap {
+  width: 92%;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   06. SHARED GLOSSY CARD STRUCTURE
+   ========================================================= */
+
+main > header,
+main > section,
+footer {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-width: 0;
+
+  overflow: clip;
+
+  border-radius: var(--card-radius);
+  border: 1px solid var(--card-border);
+
+  background-color: transparent;
+  color: var(--card-text);
+
+  box-shadow:
+    0 24px 65px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 var(--card-highlight),
+    inset 0 -1px 0 var(--card-bottom),
+    inset 1px 0 0 var(--card-edge);
+
+  scroll-margin-top: 26px;
+}
+
+main > header::before,
+main > header::after,
+main > section::before,
+main > section::after,
+footer::before,
+footer::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+
+  border-radius: inherit;
+
+  pointer-events: none;
+}
+
+main > section {
+  padding: clamp(48px, 5.8vw, 90px) 0;
+}
+
+/* =========================================================
+   07. GLOSSY IVORY CARDS
+   ========================================================= */
+
+main > :nth-child(odd) {
+  --card-text: #171512;
+  --card-muted: #403d37;
+
+  --card-border: rgba(255, 248, 227, 0.65);
+  --card-highlight: rgba(255, 255, 255, 0.95);
+  --card-bottom: rgba(169, 133, 75, 0.22);
+  --card-edge: rgba(255, 255, 255, 0.6);
+
+  --gold: #79521b;
+  --divider: rgba(92, 72, 37, 0.22);
+
+  --tag-background: rgba(151, 116, 58, 0.09);
+  --tag-border: rgba(151, 116, 58, 0.22);
+
+  --surface-opacity: 0.82;
+
+  background-image:
+    linear-gradient(
+      118deg,
+      transparent 8%,
+      rgba(255, 255, 255, 0.13) 24%,
+      rgba(255, 255, 255, 0.42) 33%,
+      rgba(255, 255, 255, 0.08) 44%,
+      transparent 57%
+    ),
+    linear-gradient(
+      175deg,
+      rgba(255, 255, 255, 0.32),
+      transparent 32%
+    ),
+    var(--grain),
+    linear-gradient(
+      135deg,
+      rgba(255, 254, 250, var(--surface-opacity)),
+      rgba(250, 248, 243, var(--surface-opacity)),
+      rgba(242, 237, 226, var(--surface-opacity))
+    );
+
+  background-size:
+    100% 100%,
+    100% 100%,
+    180px 180px,
+    100% 100%;
+}
+
+/* Hollow checks */
+
+main > :nth-child(odd)::before {
+  background-image:
+    linear-gradient(
+      to right,
+      rgba(153, 111, 45, 0.42) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(153, 111, 45, 0.42) 1px,
+      transparent 1px
+    ),
+    radial-gradient(
+      ellipse at top right,
+      rgba(224, 184, 111, 0.34),
+      transparent 72%
+    );
+
+  background-size:
+    34px 34px,
+    34px 34px,
+    100% 100%;
+
+  background-position: right top;
+
+  mask-image: radial-gradient(
+    ellipse 52% 95% at 100% 0%,
+    black,
+    rgba(0, 0, 0, 0.55) 45%,
+    transparent 100%
+  );
+
+  opacity: 0.8;
+}
+
+/* Hollow sparkles */
+
+main > :nth-child(odd)::after {
+  background-image:
+    var(--hollow-sparkles),
+    radial-gradient(
+      ellipse at bottom left,
+      rgba(220, 174, 94, 0.28),
+      transparent 72%
+    );
+
+  background-size:
+    220px 205px,
+    100% 100%;
+
+  background-position: left bottom;
+
+  mask-image: radial-gradient(
+    ellipse 48% 95% at 0% 100%,
+    black,
+    rgba(0, 0, 0, 0.6) 45%,
+    transparent 100%
+  );
+
+  opacity: 0.85;
+}
+
+/* =========================================================
+   08. GLOSSY OBSIDIAN CARDS
+   ========================================================= */
+
+main > :nth-child(even),
+footer {
+  --card-text: #f8f5ef;
+  --card-muted: #dedbd5;
+
+  --card-border: rgba(232, 201, 145, 0.25);
+  --card-highlight: rgba(255, 255, 255, 0.23);
+  --card-bottom: rgba(255, 255, 255, 0.045);
+  --card-edge: rgba(255, 255, 255, 0.08);
+
+  --gold: #e8c991;
+  --divider: rgba(255, 255, 255, 0.16);
+
+  --tag-background: rgba(255, 255, 255, 0.075);
+  --tag-border: rgba(255, 255, 255, 0.13);
+
+  --surface-opacity: 0.76;
+
+  background-image:
+    linear-gradient(
+      118deg,
+      transparent 12%,
+      rgba(255, 255, 255, 0.025) 26%,
+      rgba(255, 255, 255, 0.105) 35%,
+      rgba(255, 255, 255, 0.025) 45%,
+      transparent 58%
+    ),
+    linear-gradient(
+      175deg,
+      rgba(255, 255, 255, 0.075),
+      transparent 30%
+    ),
+    var(--grain),
+    linear-gradient(
+      135deg,
+      rgba(24, 23, 22, var(--surface-opacity)),
+      rgba(12, 12, 13, var(--surface-opacity)),
+      rgba(21, 20, 18, var(--surface-opacity))
+    );
+
+  background-size:
+    100% 100%,
+    100% 100%,
+    180px 180px,
+    100% 100%;
+}
+
+/* Engraved curves */
+
+main > :nth-child(even)::before,
+footer::before {
+  background-image:
+    repeating-radial-gradient(
+      ellipse 360px 250px at -75px -60px,
+      transparent 0,
+      transparent 20px,
+      rgba(232, 201, 145, 0.28) 21px,
+      transparent 22px
+    ),
+    radial-gradient(
+      ellipse at top left,
+      rgba(188, 139, 60, 0.22),
+      transparent 72%
+    );
+
+  mask-image: radial-gradient(
+    ellipse 55% 95% at 0% 0%,
+    black,
+    rgba(0, 0, 0, 0.55) 45%,
+    transparent 100%
+  );
+
+  opacity: 0.8;
+}
+
+/* Champagne celestial dust */
+
+main > :nth-child(even)::after,
+footer::after {
+  background-image:
+    var(--sparkles),
+    radial-gradient(1.5px 1.5px at 18px 24px, #e8c991, transparent),
+    radial-gradient(1.2px 1.2px at 55px 67px, #d6ac65, transparent),
+    radial-gradient(1.8px 1.8px at 104px 35px, #f1d5a0, transparent),
+    radial-gradient(1.2px 1.2px at 73px 118px, #e8c991, transparent),
+    radial-gradient(1.6px 1.6px at 136px 84px, #d9b879, transparent),
+    radial-gradient(
+      ellipse at bottom right,
+      rgba(202, 156, 79, 0.23),
+      transparent 75%
+    );
+
+  background-size:
+    260px 240px,
+    155px 155px,
+    155px 155px,
+    155px 155px,
+    155px 155px,
+    155px 155px,
+    100% 100%;
+
+  background-position: right bottom;
+
+  mask-image: radial-gradient(
+    ellipse 52% 95% at 100% 100%,
+    black,
+    rgba(0, 0, 0, 0.55) 45%,
+    transparent 100%
+  );
+
+  opacity: 0.75;
+}
+
+/* =========================================================
+   09. TYPOGRAPHY
+   ========================================================= */
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h2 {
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: clamp(42px, 5vw, 72px);
+  font-weight: 700;
+
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+}
+
+.split h2 {
+  font-size: clamp(38px, 4.2vw, 60px);
+}
+
+h3 {
+  font-family: var(--font-body), Arial, sans-serif;
+  font-size: clamp(26px, 2.8vw, 42px);
+  font-weight: 800;
+
+  line-height: 1.15;
+  letter-spacing: -0.05em;
+}
+
+h4 {
+  margin-top: 44px;
+  padding: 18px 0;
+
+  border-top: 1px solid var(--gold);
+
+  font-size: 13px;
+  font-weight: 800;
+
+  text-transform: uppercase;
+  letter-spacing: 0.21em;
+
+  color: var(--gold);
+}
+
+p {
+  margin-bottom: 20px;
+  color: var(--card-muted);
+}
+
+strong {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+small {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+em {
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: clamp(40px, 5vw, 76px);
+  font-weight: 600;
+  font-style: normal;
+
+  line-height: 1;
+  color: var(--gold);
+}
+
+/* =========================================================
+   10. LIQUID PILL NAVIGATION
+   ========================================================= */
+
+.floating-nav {
+  position: fixed;
+
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+
+  transform: translateX(-50%);
+
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: max-content;
+  max-width: 95vw;
+
+  gap: 3px;
+  padding: 5px;
+
+  border: 1px solid rgba(232, 201, 145, 0.24);
+  border-radius: 100px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.085),
+      transparent 55%
+    ),
+    rgba(12, 12, 14, 0.88);
+
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+
+  box-shadow:
+    0 10px 35px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03);
+
+  isolation: isolate;
+}
+
+.floating-nav a {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px 15px;
+
+  border-radius: 100px;
+
+  color: #e0deda;
+
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+
+  letter-spacing: -0.015em;
+
+  white-space: nowrap;
+  text-decoration: none;
+
+  user-select: none;
+
+  -webkit-tap-highlight-color: transparent;
+
+  transition: color 0.18s ease;
+}
+
+.nav-label {
+  display: inline-block;
+
+  pointer-events: none;
+
+  transform-origin: center;
+
+  transition:
+    transform 0.35s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+.floating-nav a:hover {
+  color: var(--champagne-light);
+}
+
+.floating-nav a:hover .nav-label {
+  transform: translateY(-1px);
+}
+
+.floating-nav a:active .nav-label {
+  transform: scale(0.88);
+  transition-duration: 0.1s;
+}
+
+.floating-nav a.active {
+  color: #17130d;
+  transition: color 0.12s ease;
+}
+
+.floating-nav a.active .nav-label {
+  transform: translateY(0);
+}
+
+.floating-nav a.active:active .nav-label {
+  transform: scale(0.88);
+}
+
+.nav-indicator {
+  position: absolute;
+
+  top: 5px;
+  bottom: 5px;
+  left: 0;
+
+  z-index: 1;
+
+  width: 0;
+  opacity: 0;
+
+  border-radius: 100px;
+
+  pointer-events: none;
+
+  transform-origin: center;
+  transform: translate3d(0, 0, 0);
+
+  background: linear-gradient(
+    155deg,
+    #f8e8ca 0%,
+    #eed3a2 32%,
+    #e8c991 60%,
+    #d7af6e 100%
+  );
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.75),
+    inset 0 -2px 4px rgba(133, 87, 23, 0.14),
+    0 2px 12px rgba(232, 201, 145, 0.22);
+
+  will-change: transform;
+
+  transition: none;
+
+  backface-visibility: hidden;
+}
+
+.nav-indicator::before {
+  content: "";
+
+  position: absolute;
+
+  top: 1px;
+  left: 8%;
+  right: 8%;
+
+  height: 45%;
+
+  border-radius: 100px;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.33),
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+.floating-nav a:focus-visible {
+  outline: 1px solid var(--champagne);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   11. SHARED SECTION LAYOUT
+   ========================================================= */
+
+.split,
+article {
+  display: grid;
+
+  grid-template-columns: 35% 60%;
+  gap: 5%;
+
+  align-items: start;
+}
+
+.split > *,
+article > * {
+  min-width: 0;
+}
+
+/* =========================================================
+   12. ABOUT ME
+   ========================================================= */
+
+#about p {
+  font-size: clamp(17px, 1.5vw, 22px);
+
+  line-height: 1.75;
+  letter-spacing: -0.02em;
+}
+
+#about p:last-child {
+  margin-bottom: 0;
+}
+
+/* =========================================================
+   13. GITHUB ACTIVITY
+   ========================================================= */
+
+.github-label {
+  display: block;
+
+  margin-bottom: 12px;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+
+  color: var(--gold);
+}
+
+#github h2 {
+  margin-bottom: 32px;
+}
+
+.github-activity {
+  width: 100%;
+  min-width: 0;
+}
+
+.github-header,
+.github-footer,
+.github-profile,
+.github-legend {
+  display: flex;
+  align-items: center;
+}
+
+.github-header,
+.github-footer {
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 14px;
+}
+
+.github-header {
+  margin-bottom: 28px;
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.github-profile {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.github-profile a,
+.github-caption a {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.github-profile a:hover,
+.github-caption a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.github-separator {
+  color: var(--gold);
+  opacity: 0.65;
+}
+
+.github-period,
+.github-footer {
+  font-size: 13px;
+  font-weight: 500;
+
+  color: var(--card-muted);
+}
+
+.github-scroll {
+  width: 100%;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  padding: 4px 2px 14px;
+
+  scrollbar-width: thin;
+  scrollbar-color: #bd9a60 transparent;
+}
+
+.github-calendar {
+  width: 100%;
+  min-width: 740px;
+}
+
+.github-months,
+.github-grid {
+  display: grid;
+  gap: 4px;
+}
+
+.github-months {
+  margin-bottom: 14px;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  color: var(--card-muted);
+}
+
+.github-months span {
+  white-space: nowrap;
+}
+
+.github-grid {
+  grid-template-rows: repeat(7, auto);
+}
+
+.github-cell {
+  display: block;
+
+  width: 100%;
+  aspect-ratio: 1;
+
+  border-radius: 3px;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.github-cell[data-level="0"] {
+  background: rgba(105, 85, 48, 0.14);
+}
+
+.github-cell[data-level="1"] {
+  background: #d8bf91;
+}
+
+.github-cell[data-level="2"] {
+  background: #c39a56;
+}
+
+.github-cell[data-level="3"] {
+  background: #a4752f;
+}
+
+.github-cell[data-level="4"] {
+  background: #704710;
+}
+
+.github-grid .github-cell:hover {
+  position: relative;
+  z-index: 2;
+
+  transform: scale(1.25);
+
+  outline: 1px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.github-footer {
+  margin-top: 10px;
+}
+
+.github-legend {
+  gap: 5px;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.github-legend .github-cell {
+  width: 13px;
+  height: 13px;
+
+  flex-shrink: 0;
+}
+
+/* GitHub statistics */
+
+.github-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  margin-top: 36px;
+  padding-top: 28px;
+
+  border-top: 1px solid var(--divider);
+}
+
+.github-stat {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  min-width: 0;
+  padding: 10px 16px;
+
+  text-align: center;
+  text-decoration: none;
+
+  color: var(--card-text);
+
+  transition: transform 0.3s ease;
+}
+
+.github-stat:not(:first-child)::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 10%;
+
+  width: 1px;
+  height: 80%;
+
+  background: var(--divider);
+}
+
+.github-stat strong {
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: clamp(40px, 4vw, 60px);
+  font-weight: 700;
+
+  line-height: 1.1;
+
+  color: var(--gold);
+
+  transition:
+    transform 0.3s ease,
+    text-shadow 0.3s ease;
+}
+
+.github-stat span {
+  font-size: 15px;
+  font-weight: 700;
+
+  line-height: 1.4;
+}
+
+.github-stat small {
+  font-size: 12px;
+  color: var(--card-muted);
+}
+
+.github-stat span,
+.github-stat small {
+  transition: color 0.3s ease;
+}
+
+.github-stat:hover {
+  transform: translateY(-4px);
+}
+
+.github-stat:hover strong {
+  transform: scale(1.08);
+
+  text-shadow:
+    0 4px 18px rgba(173, 127, 49, 0.22);
+}
+
+.github-stat:hover span,
+.github-stat:hover small {
+  color: var(--gold);
+}
+
+.github-fallback {
+  padding: 28px 0;
+  border-top: 1px solid var(--divider);
+}
+
+/* =========================================================
+   14. FEATURED PROJECTS
+   ========================================================= */
+
+article {
+  grid-template-columns: 52% 43%;
+
+  align-items: center;
+
+  padding: 44px 0;
+
+  border-bottom: 1px solid var(--divider);
+}
+
+.info {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 6%;
+}
+
+.info > div {
+  min-width: 0;
+}
+
+.info p {
+  margin-top: 15px;
+  line-height: 1.7;
+}
+
+.tags,
+.links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.tags {
+  gap: 8px;
+}
+
+.tags span {
+  padding: 6px 11px;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  background: var(--tag-background);
+
+  border: 1px solid var(--tag-border);
+  border-radius: 7px;
+}
+
+.links {
+  gap: 12px 24px;
+  margin-top: 24px;
+}
+
+.links > *,
+.link {
+  color: var(--gold);
+  font-weight: 700;
+
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+.links > *:hover,
+.link:hover {
+  text-decoration-thickness: 2px;
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   15. PROJECT SCREENSHOT FRAMES
+   ========================================================= */
+
+figure {
+  margin: 0;
+
+  overflow: hidden;
+
+  background: #181819;
+
+  border: 1px solid #444444;
+  border-radius: 12px;
+
+  box-shadow:
+    0 16px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+figure:not(.phone)::before {
+  content: "●  ●  ●";
+
+  display: block;
+
+  padding: 8px 14px;
+
+  font-size: 10px;
+  letter-spacing: 3px;
+
+  color: #b9a47c;
+
+  background: #222223;
+
+  border-bottom: 1px solid #383838;
+}
+
+figure img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+}
+
+figcaption {
+  display: grid;
+  place-items: center;
+
+  aspect-ratio: 16 / 8;
+
+  padding: 16px;
+
+  text-align: center;
+  font-size: 14px;
+
+  color: #bdbdbd;
+}
+
+.phone {
+  width: 100%;
+  max-width: 190px;
+
+  margin: auto;
+
+  border: 5px solid #333333;
+  border-radius: 24px;
+}
+
+.phone figcaption {
+  aspect-ratio: 9 / 16;
+}
+
+/* =========================================================
+   16. TECHNICAL SKILLS
+   ========================================================= */
+
+#skills p {
+  margin-bottom: 26px;
+
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+#skills p:last-child {
+  margin-bottom: 0;
+}
+
+#skills strong {
+  display: inline-block;
+
+  margin-bottom: 4px;
+
+  font-size: 18px;
+}
+
+/* =========================================================
+   17. EXPERIENCE AND EDUCATION
+   ========================================================= */
+
+details {
+  padding: 20px 0;
+
+  border-top: 1px solid var(--divider);
+}
+
+summary {
+  font-size: clamp(18px, 1.8vw, 23px);
+  font-weight: 700;
+
+  line-height: 1.5;
+  letter-spacing: -0.025em;
+}
+
+summary::marker {
+  color: var(--gold);
+}
+
+summary small {
+  display: inline-block;
+
+  margin-top: 8px;
+
+  color: var(--card-muted);
+  letter-spacing: -0.015em;
+}
+
+details p {
+  margin-top: 18px;
+}
+
+details button {
+  color: var(--gold);
+  font-weight: 700;
+
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+details svg {
+  display: block;
+
+  width: 100%;
+  max-width: 520px;
+
+  margin-top: 22px;
+
+  overflow: visible;
+}
+
+/* =========================================================
+   18. HACKATHONS AND ACHIEVEMENTS
+   ========================================================= */
+
+#achievements h3 {
+  margin-bottom: 16px;
+}
+
+#achievements h4 {
+  margin-top: 30px;
+}
+
+#achievements p {
+  line-height: 1.9;
+}
+
+/* =========================================================
+   19. CONTACT AND SIGNATURE
+   ========================================================= */
+
+#contact h2 {
+  margin-bottom: 24px;
+}
+
+#contact p {
+  font-size: clamp(16px, 1.4vw, 20px);
+}
+
+#contact .links {
+  margin-top: 30px;
+}
+
+.sign {
+  position: relative;
+
+  display: inline-block;
+
+  margin-top: 10px;
+
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: clamp(44px, 5vw, 64px);
+  font-weight: 600;
+  font-style: italic;
+
+  line-height: 1.2;
+
+  color: var(--gold);
+}
+
+.sign span {
+  position: absolute;
+
+  font-size: 22px;
+
+  pointer-events: none;
+
+  animation: heart 1.3s forwards;
+}
+
+@keyframes heart {
+  to {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+}
+
+/* =========================================================
+   20. FOOTER
+   ========================================================= */
+
+footer {
+  margin-top: var(--card-gap);
+
+  padding: 28px 0;
+
+  font-size: 14px;
+}
+
+footer .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Back to top button */
+
+.back-to-top {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 5px 0;
+
+  background: transparent;
+  border: none;
+
+  color: var(--gold);
+
+  font-family: var(--font-body), sans-serif;
+  font-size: inherit;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    color 0.3s ease,
+    text-shadow 0.3s ease;
+}
+
+/* Animated arrow */
+
+.back-to-top span {
+  display: inline-block;
+
+  font-size: 1.15em;
+
+  transition:
+    transform 0.4s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+.back-to-top:hover {
+  color: var(--champagne-light);
+
+  text-shadow:
+    0 0 12px rgba(232, 201, 145, 0.35);
+}
+
+.back-to-top:hover span {
+  transform: translateY(-5px);
+}
+
+.back-to-top:active span {
+  transform: translateY(2px);
+}
+
+.back-to-top:focus-visible {
+  outline: 1px solid var(--champagne);
+
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top,
+  .back-to-top span {
+    transition: none;
+  }
+
+  .back-to-top:hover span,
+  .back-to-top:active span {
+    transform: none;
+  }
+}
+
+/* =========================================================
+   21. SMALLER LAPTOPS
+   ========================================================= */
+
+@media (max-width: 1440px) {
+  .portfolio-container {
+    width: 85%;
+  }
+}
+
+/* =========================================================
+   22. TABLETS
+   ========================================================= */
+
+@media (max-width: 1024px) {
+  :root {
+    --card-radius: 22px;
+    --card-gap: 22px;
+  }
+
+  .portfolio-container {
+    width: 92%;
+  }
+
+  .floating-nav a {
+    padding: 8px 13px;
+  }
+}
+
+/* =========================================================
+   23. SMALL TABLETS
+   ========================================================= */
+
+@media (max-width: 850px) {
+  .split,
+  article {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  figure {
+    grid-row: 1;
+  }
+
+  .phone {
+    max-width: 175px;
+  }
+
+  .floating-nav a {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}
+
+/* =========================================================
+   24. MOBILE
+   ========================================================= */
+
+@media (max-width: 650px) {
+  :root {
+    --card-radius: 19px;
+    --card-gap: 16px;
+  }
+
+  body {
+    font-size: 15px;
+  }
+
+  .portfolio-container {
+    width: 94%;
+
+    padding-top: 14px;
+    padding-bottom: 88px;
+  }
+
+  .wrap {
+    width: 89%;
+  }
+
+  main > section {
+    padding: 38px 0;
+  }
+
+  main > header,
+  main > section,
+  footer {
+    scroll-margin-top: 14px;
+  }
+
+  /* Decorative patterns */
+
+  main > :nth-child(odd)::before {
+    background-size:
+      24px 24px,
+      24px 24px,
+      100% 100%;
+
+    opacity: 0.65;
+  }
+
+  main > :nth-child(odd)::after {
+    background-size:
+      165px 150px,
+      100% 100%;
+
+    opacity: 0.7;
+  }
+
+  main > :nth-child(even)::before,
+  footer::before {
+    opacity: 0.65;
+  }
+
+  main > :nth-child(even)::after,
+  footer::after {
+    opacity: 0.6;
+  }
+
+  /* Typography */
+
+  h2,
+  .split h2 {
+    font-size: clamp(34px, 9vw, 46px);
+  }
+
+  h3 {
+    font-size: 26px;
+  }
+
+  h4 {
+    margin-top: 32px;
+    font-size: 11px;
+  }
+
+  /* Navigation */
+
+  .floating-nav {
+    bottom: calc(14px + env(safe-area-inset-bottom));
+
+    width: 93vw;
+    max-width: 440px;
+
+    justify-content: space-between;
+
+    gap: 1px;
+    padding: 4px;
+  }
+
+  .floating-nav a {
+    flex: 1 1 auto;
+
+    padding: 9px 4px;
+
+    font-size: clamp(10px, 2.65vw, 12px);
+  }
+
+  .nav-indicator {
+    top: 4px;
+    bottom: 4px;
+  }
+
+  /* About */
+
+  #about p {
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  /* GitHub activity */
+
+  #github h2 {
+    margin-bottom: 24px;
+  }
+
+  .github-header {
+    gap: 8px;
+
+    margin-bottom: 20px;
+
+    font-size: 13px;
+  }
+
+  .github-profile {
+    gap: 6px;
+  }
+
+  .github-period {
+    font-size: 11px;
+  }
+
+  .github-calendar {
+    min-width: 690px;
+  }
+
+  .github-grid,
+  .github-months {
+    gap: 3px;
+  }
+
+  .github-months {
+    margin-bottom: 10px;
+    font-size: 11px;
+  }
+
+  .github-footer {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    font-size: 12px;
+  }
+
+  .github-legend .github-cell {
+    width: 11px;
+    height: 11px;
+  }
+
+  .github-stats {
+    margin-top: 26px;
+    padding-top: 22px;
+  }
+
+  .github-stat {
+    gap: 6px;
+    padding: 8px 5px;
+  }
+
+  .github-stat strong {
+    font-size: 34px;
+  }
+
+  .github-stat span {
+    font-size: 12px;
+  }
+
+  .github-stat small {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  /* Projects */
+
+  article {
+    padding: 24px 0 34px;
+  }
+
+  .info {
+    gap: 5%;
+  }
+
+  .info em {
+    font-size: 40px;
+  }
+
+  .tags span {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+
+  .links {
+    gap: 12px 18px;
+    font-size: 14px;
+  }
+
+  /* Skills */
+
+  #skills p {
+    font-size: 15px;
+  }
+
+  #skills strong {
+    font-size: 16px;
+  }
+
+  /* Education and experience */
+
+  summary {
+    font-size: 17px;
+  }
+
+  summary small {
+    font-size: 13px;
+  }
+
+  /* Footer */
+
+  footer {
+    padding: 22px 0;
+    font-size: 12px;
+  }
+
+  footer .wrap {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* =========================================================
+   25. EXTRA SMALL MOBILE DEVICES
+   ========================================================= */
+
+@media (max-width: 380px) {
+  .floating-nav a {
+    padding: 8px 3px;
+    font-size: 9px;
+  }
+
+  .github-stats {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .github-stat {
+    padding: 12px 0;
+  }
+
+  .github-stat:not(:first-child)::before {
+    top: 0;
+    left: 15%;
+
+    width: 70%;
+    height: 1px;
+  }
+}
+
+/* =========================================================
+   26. REDUCED MOTION ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+
+  .stars,
+  .nebula {
+    animation: none;
+    will-change: auto;
+  }
+
+  .stars {
+    opacity: 0.75;
+  }
+
+  .sign span {
+    animation-duration: 0.01s;
+  }
+
+  a,
+  button,
+  .nav-label,
+  .github-cell,
+  .github-stat,
+  .github-stat strong {
+    transition: none;
+  }
+
+  .github-stat:hover,
+  .github-stat:hover strong,
+  .floating-nav a:hover .nav-label,
+  .floating-nav a:active .nav-label {
+    transform: none;
+  }
+}

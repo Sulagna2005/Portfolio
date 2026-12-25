@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Mazey",
+    "description": "An AI maze solver that generates random layouts, checks solvability and predicts difficulty.",
+    "stack": "Python · Pygame · Machine Learning · A*",
+    "repo": "Sulagna2005/Mazey",
+    "frame": "desktop",
+    "category": "Individual",
+    "caseStudy": "",
+    "demo": ""
+  },
+  {
+    "name": "MoodiFy",
+    "description": "A music player that recognizes facial expressions in real time and recommends Spotify playlists to match the listener’s mood.",
+    "stack": "React.js · Python · Computer Vision · Spotify API",
+    "repo": "Soumyadip-03/MoodiFy",
+    "frame": "browser",
+    "category": "Collaborative",
+    "caseStudy": "",
+    "demo": ""
+  },
+  {
+    "name": "SmartDesk",
+    "description": "Find available rooms, book a space and see live status changes without refreshing the page.",
+    "stack": "Real-time updates · API caching",
+    "repo": "Soumyadip-03/SmartDesk",
+    "frame": "browser",
+    "category": "Collaborative",
+    "caseStudy": "",
+    "demo": ""
+  },
+  {
+    "name": "TrackLy",
+    "description": "Track attendance and explore trends across classes in a visual dashboard.",
+    "stack": "React · TypeScript · Redux Toolkit · Xano · Recharts",
+    "repo": "Soumyadip-03/TrackLy",
+    "frame": "browser",
+    "category": "Collaborative",
+    "caseStudy": "",
+    "demo": ""
+  },
+  {
+    "name": "MPLADS Sanchalan",
+    "description": "Identify unusual patterns in public project data for audit review.",
+    "stack": "Flutter · Machine Learning",
+    "repo": "Atisrivastava1/MP_LAD_PROJECT",
+    "frame": "phone",
+    "category": "Collaborative",
+    "caseStudy": "",
+    "demo": ""
+  },
+  {
+    "name": "Expenso",
+    "description": "Record expenses, organize purchases by category and review spending patterns.",
+    "stack": "Python · MongoDB · REST APIs",
+    "repo": "Sulagna2005/Expenso",
+    "frame": "browser",
+    "category": "Ongoing",
+    "caseStudy": "",
+    "demo": ""
+  },
+  {
+    "name": "XianSo",
+    "description": "Organize research sources across projects and keep separate notes for each project.",
+    "stack": "FastAPI · PostgreSQL · SQLAlchemy",
+    "repo": "Sulagna2005/XianSo",
+    "frame": "desktop",
+    "category": "Ongoing",
+    "caseStudy": "",
+    "demo": ""
+  }
+]
