@@ -1,5 +1,6 @@
 import { getGitHubActivity } from "./Activity";
 import HeroStats from "./HeroStats";
+import HeroTouch from "./HeroTouch";
 
 import "./hero.css";
 
@@ -259,6 +260,8 @@ export default async function Hero({
         )}
 
       </div>
+
+      <HeroTouch />
     </header>
   );
 }

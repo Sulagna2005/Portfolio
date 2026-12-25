@@ -6,17 +6,70 @@ import {
   useState,
 } from "react";
 
+import {
+  HomeIcon,
+  UserCircleIcon,
+  FolderIcon,
+  CodeBracketIcon,
+  BriefcaseIcon,
+  EnvelopeIcon,
+} from "@heroicons/react/24/outline";
+
 const navigation = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
+  { id: "github", label: "GitHub Activity" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
 ];
 
+function NavIcon({ id }: { id: string }) {
+  const commonProps = {
+    "aria-hidden": "true" as const,
+    focusable: "false" as const,
+  };
+
+  switch (id) {
+    case "home":
+      return <HomeIcon {...commonProps} />;
+
+    case "about":
+      return <UserCircleIcon {...commonProps} />;
+
+    case "github":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          {...commonProps}
+        >
+          <path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.02c-3.22.7-3.9-1.36-3.9-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.57-.29-5.27-1.28-5.27-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.28 5.68.42.36.79 1.06.79 2.15v3.04c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z" />
+        </svg>
+      );
+
+    case "projects":
+      return <FolderIcon {...commonProps} />;
+
+    case "skills":
+      return <CodeBracketIcon {...commonProps} />;
+
+    case "experience":
+      return <BriefcaseIcon {...commonProps} />;
+
+    case "contact":
+      return <EnvelopeIcon {...commonProps} />;
+
+    default:
+      return null;
+  }
+}
+
 export default function Nav() {
   const [active, setActive] = useState("home");
+
+  const [floating, setFloating] = useState(false);
 
   const navRef = useRef<HTMLElement>(null);
 
@@ -28,6 +81,8 @@ export default function Nav() {
   >({});
 
   const tapRef = useRef(0);
+
+  const floatingRef = useRef(false);
 
   useEffect(() => {
     const nav = navRef.current;
@@ -65,13 +120,42 @@ export default function Nav() {
     }[] = [];
 
     /* =====================================================
-       MEASURE NAVIGATION AND SECTION POSITIONS
+       HEADER AND FLOATING NAVBAR SWITCH
+       ===================================================== */
+
+    function updateNavigationMode() {
+      const scrollPosition = window.scrollY;
+
+      if (
+        scrollPosition > 80 &&
+        !floatingRef.current
+      ) {
+        floatingRef.current = true;
+
+        setFloating(true);
+
+        layoutDirty = true;
+      }
+
+      if (
+        scrollPosition <= 20 &&
+        floatingRef.current
+      ) {
+        floatingRef.current = false;
+
+        setFloating(false);
+
+        layoutDirty = true;
+      }
+    }
+
+    /* =====================================================
+       MEASURE NAVIGATION
        ===================================================== */
 
     function measureLayout() {
       positions = navigation.flatMap(({ id }) => {
         const section = document.getElementById(id);
-
         const link = linkRefs.current[id];
 
         if (!section || !link) return [];
@@ -98,7 +182,7 @@ export default function Nav() {
     }
 
     /* =====================================================
-       SCROLL-LINKED TAB TRACKING
+       SCROLL TRACKING
        ===================================================== */
 
     function updateTarget() {
@@ -123,7 +207,7 @@ export default function Nav() {
         index = positions.length - 1;
       }
 
-      if (window.scrollY <= 5) {
+      if (window.scrollY <= 20) {
         index = 0;
       }
 
@@ -134,15 +218,10 @@ export default function Nav() {
       targetX = section.center;
       targetWidth = section.width;
 
-      /*
-       * Gradually move towards the next tab
-       * as its section approaches.
-       */
-
       if (
         nextSection &&
         !reachedBottom &&
-        window.scrollY > 5
+        window.scrollY > 20
       ) {
         const sectionDistance =
           nextSection.top - section.top;
@@ -189,32 +268,44 @@ export default function Nav() {
     }
 
     /* =====================================================
-       ACTIVE LABEL TRACKING
+       ACTIVE LABEL
        ===================================================== */
 
     function updateActiveLabel() {
       if (!positions.length) return;
 
-      let closest = positions[0];
+      const referencePoint =
+        window.scrollY + window.innerHeight * 0.35;
+
+      let activeSection = positions[0];
 
       for (const position of positions) {
-        if (
-          Math.abs(position.center - currentX) <
-          Math.abs(closest.center - currentX)
-        ) {
-          closest = position;
+        if (position.top <= referencePoint) {
+          activeSection = position;
         }
       }
 
-      if (currentActive !== closest.id) {
-        currentActive = closest.id;
+      const reachedBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 5;
 
-        setActive(closest.id);
+      if (reachedBottom) {
+        activeSection = positions[positions.length - 1];
+      }
+
+      if (window.scrollY <= 20) {
+        activeSection = positions[0];
+      }
+
+      if (currentActive !== activeSection.id) {
+        currentActive = activeSection.id;
+
+        setActive(activeSection.id);
       }
     }
 
     /* =====================================================
-       CONTINUOUS SPRING ANIMATION
+       LIQUID PILL ANIMATION
        ===================================================== */
 
     function animate(time: number) {
@@ -252,10 +343,6 @@ export default function Nav() {
 
         initialized = true;
       } else {
-        /*
-         * Spring physics
-         */
-
         const stiffness = 270;
         const damping = 29;
 
@@ -264,12 +351,7 @@ export default function Nav() {
           velocityX * damping;
 
         velocityX += accelerationX * deltaTime;
-
         currentX += velocityX * deltaTime;
-
-        /*
-         * Smooth width adjustment
-         */
 
         const accelerationWidth =
           (targetWidth - currentWidth) * 300 -
@@ -281,16 +363,10 @@ export default function Nav() {
         currentWidth +=
           velocityWidth * deltaTime;
 
-        /*
-         * Gradually release tap compression
-         */
-
         tapRef.current *= Math.exp(
           -12 * deltaTime
         );
       }
-
-      /* Liquid stretching */
 
       const speed = Math.abs(velocityX);
 
@@ -304,9 +380,11 @@ export default function Nav() {
 
       const tap = tapRef.current;
 
-      const scaleX = 1 + stretch - tap * 0.08;
+      const scaleX =
+        1 + stretch - tap * 0.08;
 
-      const scaleY = 1 - squash - tap * 0.12;
+      const scaleY =
+        1 - squash - tap * 0.12;
 
       const renderedWidth = Math.max(
         currentWidth,
@@ -328,8 +406,6 @@ export default function Nav() {
       indicator.style.opacity = "1";
 
       updateActiveLabel();
-
-      /* Stop rendering once settled */
 
       const moving =
         Math.abs(targetX - currentX) > 0.05 ||
@@ -357,6 +433,15 @@ export default function Nav() {
     }
 
     function handleScroll() {
+      updateNavigationMode();
+
+      scrollDirty = true;
+
+      scheduleAnimation();
+    }
+
+    function handleScrollEnd() {
+      layoutDirty = true;
       scrollDirty = true;
 
       scheduleAnimation();
@@ -423,6 +508,13 @@ export default function Nav() {
       handleResize
     );
 
+    window.addEventListener(
+      "scrollend",
+      handleScrollEnd
+    );
+
+    updateNavigationMode();
+
     scheduleAnimation();
 
     return () => {
@@ -440,6 +532,11 @@ export default function Nav() {
         handleResize
       );
 
+      window.removeEventListener(
+        "scrollend",
+        handleScrollEnd
+      );
+
       nav.removeEventListener(
         "pointerdown",
         handleTap
@@ -452,43 +549,60 @@ export default function Nav() {
     };
   }, []);
 
-  /* =====================================================
-     NAVIGATION STRUCTURE
-     ===================================================== */
-
   return (
-    <nav
-      ref={navRef}
-      className="floating-nav"
-      aria-label="Main navigation"
-    >
-      <span
-        ref={indicatorRef}
-        className="nav-indicator"
-        aria-hidden="true"
-      />
+    <div className="navigation-space">
+      <nav
+        ref={navRef}
+        className={`floating-nav ${
+          floating
+            ? "nav-floating"
+            : "nav-header"
+        }`}
+        aria-label="Main navigation"
+      >
+        <span
+          ref={indicatorRef}
+          className="nav-indicator"
+          aria-hidden="true"
+        />
 
-      {navigation.map(({ id, label }) => (
-        <a
-          key={id}
-          ref={(element) => {
-            linkRefs.current[id] = element;
-          }}
-          href={`#${id}`}
-          className={
-            active === id ? "active" : ""
-          }
-          aria-current={
-            active === id
-              ? "location"
-              : undefined
-          }
-        >
-          <span className="nav-label">
-            {label}
-          </span>
-        </a>
-      ))}
-    </nav>
+        {navigation.map(({ id, label }) => (
+          <a
+            key={id}
+            ref={(element) => {
+              linkRefs.current[id] = element;
+            }}
+            href={`#${id}`}
+            className={
+              active === id ? "active" : ""
+            }
+            aria-current={
+              active === id
+                ? "location"
+                : undefined
+            }
+            aria-label={label}
+          >
+            <span className="nav-label">
+              <span className="nav-text">
+                {label}
+              </span>
+
+              <span className="nav-icon">
+                <NavIcon id={id} />
+              </span>
+            </span>
+
+            <span
+              className="nav-tooltip"
+              role="tooltip"
+              aria-hidden="true"
+            >
+              {label}
+            </span>
+          </a>
+        ))}
+      </nav>
+    </div>
   );
 }

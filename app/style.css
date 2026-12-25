@@ -14,11 +14,7 @@
 
   --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.045' filter='url(%23noise)'/%3E%3C/svg%3E");
 
-  --hollow-sparkles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='220' viewBox='0 0 240 220'%3E%3Cg fill='none' stroke='%23b78d49' stroke-width='1.1'%3E%3Cpath d='M38 22 Q40 38 54 40 Q40 42 38 58 Q36 42 22 40 Q36 38 38 22Z'/%3E%3Cpath d='M154 67 Q156 78 166 80 Q156 82 154 93 Q152 82 142 80 Q152 78 154 67Z'/%3E%3Cpath d='M83 145 Q86 166 104 169 Q86 172 83 193 Q80 172 62 169 Q80 166 83 145Z'/%3E%3Cpath d='M207 155 Q208 162 215 163 Q208 164 207 171 Q206 164 199 163 Q206 162 207 155Z'/%3E%3Ccircle cx='110' cy='35' r='2'/%3E%3Ccircle cx='32' cy='116' r='1.8'/%3E%3Ccircle cx='182' cy='201' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
-
-  --sparkles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='220'%3E%3Cg fill='%23d9b879'%3E%3Cpath d='M36 20 Q38 32 48 34 Q38 36 36 48 Q34 36 24 34 Q34 32 36 20Z'/%3E%3Cpath d='M165 88 Q166 95 173 96 Q166 97 165 104 Q164 97 157 96 Q164 95 165 88Z'/%3E%3Cpath d='M90 157 Q92 167 101 169 Q92 171 90 181 Q88 171 79 169 Q88 167 90 157Z'/%3E%3Ccircle cx='112' cy='28' r='1.3'/%3E%3Ccircle cx='37' cy='128' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
-
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scroll-padding-bottom: 90px;
 }
 
@@ -275,7 +271,7 @@ summary:focus-visible {
   max-width: 1600px;
 
   margin: 0 auto;
-  padding: 30px 0 100px;
+  padding: 0 0 100px;
 }
 
 main {
@@ -430,11 +426,11 @@ main > :nth-child(odd)::before {
   opacity: 0.8;
 }
 
-/* Hollow sparkles */
+/* Hollow checker gradient */
 
 main > :nth-child(odd)::after {
   background-image:
-    var(--hollow-sparkles),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' width='40' height='40'%3E%3Cg fill='none' stroke='%2390601a' stroke-width='0.85' opacity='0.65'%3E%3Crect x='3' y='3' width='14' height='14'/%3E%3Crect x='23' y='23' width='14' height='14'/%3E%3C/g%3E%3C/svg%3E"),
     radial-gradient(
       ellipse at bottom left,
       rgba(220, 174, 94, 0.28),
@@ -442,15 +438,17 @@ main > :nth-child(odd)::after {
     );
 
   background-size:
-    220px 205px,
+    40px 40px,
     100% 100%;
 
   background-position: left bottom;
 
   mask-image: radial-gradient(
-    ellipse 48% 95% at 0% 100%,
-    black,
-    rgba(0, 0, 0, 0.6) 45%,
+    ellipse 48% 50% at 0% 100%,
+    black 0%,
+    rgba(0, 0, 0, 0.75) 25%,
+    rgba(0, 0, 0, 0.35) 55%,
+    rgba(0, 0, 0, 0.1) 80%,
     transparent 100%
   );
 
@@ -536,17 +534,16 @@ footer::before {
   opacity: 0.8;
 }
 
-/* Champagne celestial dust */
+/* Small dot grid */
 
 main > :nth-child(even)::after,
 footer::after {
   background-image:
-    var(--sparkles),
-    radial-gradient(1.5px 1.5px at 18px 24px, #e8c991, transparent),
-    radial-gradient(1.2px 1.2px at 55px 67px, #d6ac65, transparent),
-    radial-gradient(1.8px 1.8px at 104px 35px, #f1d5a0, transparent),
-    radial-gradient(1.2px 1.2px at 73px 118px, #e8c991, transparent),
-    radial-gradient(1.6px 1.6px at 136px 84px, #d9b879, transparent),
+    radial-gradient(
+      circle,
+      rgba(232, 201, 145, 0.42) 1.15px,
+      transparent 1.5px
+    ),
     radial-gradient(
       ellipse at bottom right,
       rgba(202, 156, 79, 0.23),
@@ -554,12 +551,7 @@ footer::after {
     );
 
   background-size:
-    260px 240px,
-    155px 155px,
-    155px 155px,
-    155px 155px,
-    155px 155px,
-    155px 155px,
+    16px 16px,
     100% 100%;
 
   background-position: right bottom;
@@ -649,17 +641,25 @@ em {
 }
 
 /* =========================================================
-   10. LIQUID PILL NAVIGATION
+   10. TRANSFORMING NAVIGATION
    ========================================================= */
 
+/* Reserve header space to prevent layout jumps */
+
+.navigation-space {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 48px;
+}
+
+/* Shared navigation structure */
+
 .floating-nav {
-  position: fixed;
-
-  left: 50%;
-  bottom: calc(20px + env(safe-area-inset-bottom));
-
-  transform: translateX(-50%);
-
   z-index: 1000;
 
   display: flex;
@@ -672,8 +672,133 @@ em {
   gap: 3px;
   padding: 5px;
 
-  border: 1px solid rgba(232, 201, 145, 0.24);
+  border: 1px solid transparent;
   border-radius: 100px;
+
+  isolation: isolate;
+
+  will-change: transform;
+}
+
+#home {
+  scroll-margin-top: 120px;
+}
+
+/* =========================================================
+   INITIAL HEADER
+   ========================================================= */
+
+.nav-header {
+  position: relative;
+
+  top: auto;
+  bottom: auto;
+  left: auto;
+  right: auto;
+
+  transform: none;
+
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+
+  background: transparent;
+
+  border-color: transparent;
+
+  box-shadow: none;
+
+  animation: headerReveal 0.5s ease both;
+}
+
+@keyframes headerReveal {
+  from {
+    opacity: 0;
+
+    transform: translateY(-12px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+.nav-header a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 6px 18px;
+
+  font-family: var(--font-code), monospace;
+  font-size: 13px;
+  font-weight: 500;
+
+  line-height: 18px;
+  letter-spacing: 0.08em;
+
+  text-transform: uppercase;
+}
+
+.nav-header .nav-text {
+  display: block;
+}
+
+.nav-header .nav-icon {
+  display: none;
+}
+
+.nav-header .nav-tooltip {
+  display: none;
+}
+
+/* Header active underline */
+
+.nav-header .nav-indicator {
+  position: absolute;
+
+  top: auto;
+  bottom: 6px;
+
+  height: 2px;
+
+  border-radius: 100px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #e8c991 30%,
+    #f5dfb6 50%,
+    #e8c991 70%,
+    transparent
+  );
+
+  box-shadow:
+    0 0 10px rgba(232, 201, 145, 0.35);
+}
+
+.nav-header .nav-indicator::before {
+  display: none;
+}
+
+.nav-header a.active {
+  color: var(--champagne);
+}
+
+/* =========================================================
+   FLOATING GLASS NAVBAR
+   ========================================================= */
+
+.nav-floating {
+  position: fixed;
+
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+
+  transform: translateX(-50%) translateZ(0);
 
   background:
     linear-gradient(
@@ -683,6 +808,8 @@ em {
     ),
     rgba(12, 12, 14, 0.88);
 
+  border-color: rgba(232, 201, 145, 0.24);
+
   backdrop-filter: blur(14px) saturate(135%);
   -webkit-backdrop-filter: blur(14px) saturate(135%);
 
@@ -691,8 +818,58 @@ em {
     inset 0 1px 0 rgba(255, 255, 255, 0.13),
     inset 0 -1px 0 rgba(255, 255, 255, 0.03);
 
-  isolation: isolate;
+  will-change: transform, opacity;
+
+  animation:
+    floatingReveal 0.55s
+    cubic-bezier(0.2, 1.25, 0.35, 1) both;
 }
+
+@keyframes floatingReveal {
+  from {
+    opacity: 0;
+
+    transform:
+      translateX(-50%)
+      translateY(45px)
+      scale(0.88);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateX(-50%)
+      translateY(0)
+      scale(1);
+  }
+}
+
+.nav-floating a {
+  min-width: 44px;
+  min-height: 44px;
+
+  padding: 12px;
+}
+
+.nav-floating .nav-text {
+  display: none;
+}
+
+.nav-floating .nav-icon {
+  display: block;
+}
+
+.nav-floating svg {
+  width: 20px;
+  height: 20px;
+
+  display: block;
+}
+
+/* =========================================================
+   SHARED NAVIGATION LINKS
+   ========================================================= */
 
 .floating-nav a {
   position: relative;
@@ -702,17 +879,11 @@ em {
   align-items: center;
   justify-content: center;
 
-  padding: 8px 15px;
-
   border-radius: 100px;
 
   color: #e0deda;
 
-  font-size: 13px;
-  font-weight: 600;
   line-height: 1.3;
-
-  letter-spacing: -0.015em;
 
   white-space: nowrap;
   text-decoration: none;
@@ -731,8 +902,11 @@ em {
 
   transform-origin: center;
 
+  will-change: transform;
+
   transition:
-    transform 0.35s cubic-bezier(0.2, 1.5, 0.4, 1);
+    transform 0.35s
+    cubic-bezier(0.2, 1.5, 0.4, 1);
 }
 
 .floating-nav a:hover {
@@ -740,17 +914,23 @@ em {
 }
 
 .floating-nav a:hover .nav-label {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .floating-nav a:active .nav-label {
   transform: scale(0.88);
+
   transition-duration: 0.1s;
 }
 
-.floating-nav a.active {
+.nav-floating a.active {
   color: #17130d;
+
   transition: color 0.12s ease;
+}
+
+.nav-header a.active {
+  color: var(--champagne);
 }
 
 .floating-nav a.active .nav-label {
@@ -761,24 +941,39 @@ em {
   transform: scale(0.88);
 }
 
+/* =========================================================
+   LIQUID PILL INDICATOR
+   ========================================================= */
+
 .nav-indicator {
   position: absolute;
 
-  top: 5px;
-  bottom: 5px;
   left: 0;
 
   z-index: 1;
 
   width: 0;
-  opacity: 0;
 
-  border-radius: 100px;
+  opacity: 0;
 
   pointer-events: none;
 
   transform-origin: center;
+
   transform: translate3d(0, 0, 0);
+
+  will-change: transform;
+
+  transition: none;
+
+  backface-visibility: hidden;
+}
+
+.nav-floating .nav-indicator {
+  top: 5px;
+  bottom: 5px;
+
+  border-radius: 100px;
 
   background: linear-gradient(
     155deg,
@@ -792,15 +987,9 @@ em {
     inset 0 1px 1px rgba(255, 255, 255, 0.75),
     inset 0 -2px 4px rgba(133, 87, 23, 0.14),
     0 2px 12px rgba(232, 201, 145, 0.22);
-
-  will-change: transform;
-
-  transition: none;
-
-  backface-visibility: hidden;
 }
 
-.nav-indicator::before {
+.nav-floating .nav-indicator::before {
   content: "";
 
   position: absolute;
@@ -825,6 +1014,74 @@ em {
 .floating-nav a:focus-visible {
   outline: 1px solid var(--champagne);
   outline-offset: 2px;
+}
+
+/* =========================================================
+   NAVIGATION TOOLTIPS
+   ========================================================= */
+
+.nav-tooltip {
+  position: absolute;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  padding: 6px 11px;
+
+  background: rgba(16, 16, 18, 0.95);
+
+  border: 1px solid rgba(232, 201, 145, 0.28);
+  border-radius: 7px;
+
+  color: var(--champagne);
+
+  font-family: var(--font-code), monospace;
+  font-size: 11px;
+  font-weight: 500;
+
+  line-height: 1.3;
+
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+
+  z-index: 100;
+}
+
+.nav-header .nav-tooltip {
+  top: calc(100% + 8px);
+}
+
+.nav-floating .nav-tooltip {
+  bottom: calc(100% + 8px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .floating-nav a:hover .nav-tooltip,
+  .floating-nav a:focus-visible .nav-tooltip {
+    opacity: 1;
+
+    transition-delay: 0.35s;
+  }
+
+  .nav-header a:hover .nav-tooltip,
+  .nav-header a:focus-visible .nav-tooltip {
+    transform: translateX(-50%) translateY(3px);
+  }
+
+  .nav-floating a:hover .nav-tooltip,
+  .nav-floating a:focus-visible .nav-tooltip {
+    transform: translateX(-50%) translateY(-3px);
+  }
 }
 
 /* =========================================================
@@ -1546,8 +1803,21 @@ footer .wrap {
     width: 92%;
   }
 
+  .nav-header a {
+    padding: 6px 15px;
+    font-size: 12px;
+  }
+
+  .nav-floating svg {
+    width: 20px;
+    height: 20px;
+  }
+
   .floating-nav a {
-    padding: 8px 13px;
+    min-width: 42px;
+    min-height: 42px;
+
+    padding: 11px;
   }
 }
 
@@ -1570,9 +1840,22 @@ footer .wrap {
     max-width: 175px;
   }
 
+  .nav-header a {
+    padding: 6px 12px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+
   .floating-nav a {
-    padding: 8px 12px;
-    font-size: 12px;
+    min-width: 40px;
+    min-height: 40px;
+
+    padding: 10px;
+  }
+
+  .nav-floating svg {
+    width: 20px;
+    height: 20px;
   }
 }
 
@@ -1593,7 +1876,7 @@ footer .wrap {
   .portfolio-container {
     width: 94%;
 
-    padding-top: 14px;
+    padding-top: 0;
     padding-bottom: 88px;
   }
 
@@ -1624,7 +1907,7 @@ footer .wrap {
 
   main > :nth-child(odd)::after {
     background-size:
-      165px 150px,
+      32px 32px,
       100% 100%;
 
     opacity: 0.7;
@@ -1656,32 +1939,78 @@ footer .wrap {
     font-size: 11px;
   }
 
-  /* Navigation */
+/* Navigation */
 
-  .floating-nav {
-    bottom: calc(14px + env(safe-area-inset-bottom));
+.navigation-space {
+  height: 44px;
+}
 
-    width: 93vw;
-    max-width: 440px;
+.floating-nav {
+  width: 96vw;
+  max-width: 400px;
 
-    justify-content: space-between;
+  justify-content: space-between;
 
-    gap: 1px;
-    padding: 4px;
-  }
+  gap: 2px;
+  padding: 4px;
+}
 
-  .floating-nav a {
-    flex: 1 1 auto;
+.floating-nav a {
+  flex: 1 1 auto;
 
-    padding: 9px 4px;
+  min-width: 40px;
+  min-height: 40px;
 
-    font-size: clamp(10px, 2.65vw, 12px);
-  }
+  padding: 10px 4px;
+}
 
-  .nav-indicator {
-    top: 4px;
-    bottom: 4px;
-  }
+.nav-floating {
+  bottom: calc(14px + env(safe-area-inset-bottom));
+}
+
+.nav-floating .nav-indicator {
+  top: 4px;
+  bottom: 4px;
+}
+
+.nav-tooltip {
+  font-size: 10px;
+  padding: 5px 9px;
+}
+
+/* Mobile header uses icons */
+
+.nav-header .nav-text {
+  display: none;
+}
+
+.nav-header .nav-icon {
+  display: block;
+}
+
+.nav-header a {
+  min-width: 40px;
+  min-height: 40px;
+
+  padding: 10px;
+
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+.nav-header svg {
+  width: 18px;
+  height: 18px;
+
+  display: block;
+}
+
+.nav-floating svg {
+  width: 18px;
+  height: 18px;
+}
 
   /* About */
 
@@ -1826,8 +2155,9 @@ footer .wrap {
 
 @media (max-width: 380px) {
   .floating-nav a {
-    padding: 8px 3px;
-    font-size: 9px;
+    padding: 8px 2px;
+    font-size: 8px;
+    letter-spacing: 0.03em;
   }
 
   .github-stats {
@@ -1855,6 +2185,11 @@ footer .wrap {
 @media (prefers-reduced-motion: reduce) {
   :root {
     scroll-behavior: auto;
+  }
+
+  .nav-header,
+  .nav-floating {
+    animation: none;
   }
 
   .stars,

@@ -12,14 +12,51 @@
 
   width: 60%;
 
-  padding-top: 5%;
   padding-bottom: 2%;
 
   z-index: 1;
 }
 
-.hero-intro h1 {
+/* Designation */
+
+.role {
+  margin: 14px 0 5px;
+
+  font-family: var(--font-code), monospace;
+  font-size: clamp(12px, 1.45cqw, 21px);
+  font-weight: 500;
+
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+
+  text-transform: uppercase;
+
+  color: var(--card-text);
+}
+
+/* Description */
+
+.hero-description {
   margin: 0;
+
+  font-family: var(--font-code), monospace;
+  font-size: clamp(11px, 1.15cqw, 16px);
+  font-weight: 400;
+
+  line-height: 1.7;
+  letter-spacing: 0.025em;
+
+  color: var(--card-muted);
+}
+/* =========================================================
+   HERO NAME — CHAMPAGNE HOVER
+   ========================================================= */
+
+.hero-intro h1 {
+  position: relative;
+
+  margin: 0;
+  width: fit-content;
 
   font-family: var(--font-hero), Georgia, serif;
   font-weight: 800;
@@ -29,83 +66,165 @@
 
   letter-spacing: -0.065em;
 
-  color: var(--card-text);
+  cursor: default;
+
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .hero-intro h1 span {
   display: block;
 
+  width: fit-content;
+
   font: inherit;
   letter-spacing: inherit;
 
   white-space: nowrap;
+
+  background-color: var(--card-text);
+
+  background-image: linear-gradient(
+    114deg,
+    transparent 43%,
+    rgba(255, 255, 255, 0.4) 50%,
+    transparent 57%
+  );
+
+  background-size: 300% 100%;
+  background-position: 100% center;
+  background-repeat: no-repeat;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+
+  transition: background-color 0.35s ease;
 }
 
-.role {
-  margin: 18px 0 8px;
+/* =========================================================
+   HOVER ANIMATION
+   ========================================================= */
 
-  font-size: clamp(14px, 2cqw, 26px);
-  font-weight: 650;
+@media (hover: hover) and (pointer: fine) {
+  .hero-intro h1:hover {
+    transform: translateY(-3px);
+  }
 
-  line-height: 1.4;
-  letter-spacing: -0.035em;
+  .hero-intro h1:hover span {
+    background-color: #d4af73;
 
-  color: var(--card-text);
+    animation: nameShine 0.7s ease forwards;
+  }
 }
 
-.hero-description {
-  margin: 0;
+/* Touch-triggered animation */
 
-  font-size: clamp(12px, 1.65cqw, 20px);
-  font-weight: 500;
+.hero-intro h1.is-touch-active {
+  transform: translateY(-3px);
+}
 
-  line-height: 1.6;
+.hero-intro h1.is-touch-active span {
+  background-color: #d4af73;
 
-  color: var(--card-muted);
+  animation: nameShine 0.7s ease forwards;
+}
+
+/* =========================================================
+   REFLECTION SWEEP
+   ========================================================= */
+
+@keyframes nameShine {
+  from {
+    background-position: 100% center;
+  }
+
+  to {
+    background-position: 0% center;
+  }
 }
 
 /* =========================================================
    02. RESPONSIVE PORTRAIT ALIGNMENT
    ========================================================= */
 
+.hero-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto;
+  --intro-top: clamp(20px, 2.4cqw, 36px);
+  --code-gap: 20px;
+}
+
+.hero-intro {
+  grid-area: 1 / 1;
+  padding-top: var(--intro-top);
+}
+
+.hero-wrap > .editor {
+  display: grid;
+  grid-area: 2 / 1 / 5 / 2;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: subgrid;
+}
+
 .portrait-frame {
+  --portrait-scale: 1;
+  --portrait-offset-x: 0px;
+  --portrait-offset-y: 0px;
+  --portrait-fade-height: 12%;
+
   position: absolute;
-
-  top: 0cqw;
-  right: 85px;
-  bottom: 0;
-
-  width: 40%;
-
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-
-  overflow: visible;
-
+  grid-area: 1 / 1 / 4 / 2;
+  inset: var(--intro-top) 0 var(--code-gap);
+  overflow: clip;
   pointer-events: none;
-
   z-index: 2;
 }
 
-.portrait {
+.portrait-frame > .portrait {
   position: absolute;
-
-  bottom: 0;
-  left: 50%;
-
-  width: 210%;
-  height: 185%;
-
+  top: var(--portrait-offset-y);
+  right: 0;
+  display: block;
+  width: auto;
   max-width: none;
-
-  transform: translateX(-50%);
-
-  object-fit: contain;
-  object-position: center bottom;
-
-  pointer-events: none;
+  /* Hair starts at y=507 in the 1412px image. */
+  height: min(156.02%, 180cqw);
+  transform-origin: 100% 35.91%;
+  transform: translate(calc(var(--portrait-offset-x) + clamp(0px, 45% - 31cqw, 19%)), -35.91%) scale(var(--portrait-scale));
   user-select: none;
+}
+
+@media (max-width: 650px) {
+  .hero-wrap {
+    --intro-top: clamp(16px, 3.6cqw, 28px);
+    --code-gap: 12px;
+  }
+
+  .portrait-frame > .portrait {
+    mask-image: linear-gradient(black calc(100% - var(--portrait-fade-height)), transparent);
+  }
+}
+
+/* Desktop portrait — full terminal height */
+
+@media (min-width: 1152px) {
+  .portrait-frame {
+    grid-row-end: 5;
+    bottom: 0;
+  }
+
+  .portrait-frame > .portrait {
+    transform: translate(
+      calc(
+        var(--portrait-offset-x) +
+        max(0px, 65% - 39cqw)
+      ),
+      -35.91%
+    ) scale(var(--portrait-scale));
+  }
 }
 
 /* =========================================================
@@ -122,7 +241,7 @@
 
   width: fit-content;
 
-  margin-bottom: 22px;
+  margin-bottom: 20px;
   padding: 8px 15px;
 
   overflow: hidden;
@@ -175,10 +294,10 @@
 
   border-radius: 50%;
 
-  background: #54896e;
+  background: #c7b978;
 
   box-shadow:
-    0 0 7px rgba(84, 137, 110, 0.45);
+    0 0 7px rgba(213, 201, 124, 0.782);
 }
 
 .availability-dot::after {
@@ -189,7 +308,7 @@
 
   border-radius: 50%;
 
-  background: #54896e;
+  background: #82814f;
 
   animation: availabilityPulse 2.4s ease-out infinite;
 }
@@ -753,6 +872,40 @@
   }
 }
 
+/* Touch-triggered animations */
+
+.hero-stat-card.is-touch-active {
+  transform: translateY(-6px);
+
+  border-color: rgba(232, 201, 145, 0.65);
+
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.28),
+    0 0 24px rgba(232, 201, 145, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13);
+}
+
+.hero-stat-card.is-touch-active::before {
+  opacity: 1;
+}
+
+.hero-stat-card.is-touch-active::after {
+  animation: statisticShine 0.85s ease;
+}
+
+.hero-stat-card.is-touch-active .hero-stat-value {
+  transform: scale(1.09);
+
+  color: var(--champagne-light);
+
+  text-shadow:
+    0 3px 18px rgba(232, 201, 145, 0.25);
+}
+
+.hero-stat-card.is-touch-active .hero-stat-label {
+  color: var(--champagne);
+}
+
 @keyframes statisticShine {
   from {
     transform: translateX(-180%) skewX(-22deg);
@@ -790,71 +943,312 @@
 }
 
 /* =========================================================
-   12. TABLETS
+   12. SHARED TABLET AND MOBILE ACTIONS
+   ========================================================= */
+
+@media (max-width: 1151px) {
+
+  /* Action panel */
+
+  .hero-panel {
+    position: relative;
+
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    width: 100%;
+
+    padding: 15px 4% 22px;
+
+    background: transparent;
+    border-top: none;
+
+    z-index: 3;
+  }
+
+  /* Single-row action buttons and social icons */
+
+  .hero-actions {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr))
+      40px
+      40px;
+
+    align-items: stretch;
+
+    gap: 6px;
+
+    width: 100%;
+    margin-bottom: 15px;
+  }
+
+  /* Explore Projects and Download Resume */
+
+  .hero-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 40px;
+
+    padding: 10px clamp(
+      2px,
+      calc(8cqw - 20px),
+      10px
+    );
+
+    gap: 4px;
+
+    font-size: clamp(9px, 2.5vw, 12px);
+    line-height: 1.3;
+
+    border-radius: 8px;
+
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  /* Hide button arrows */
+
+  .button-arrow,
+  .download-arrow {
+    display: none;
+  }
+
+  /* GitHub and LinkedIn icon buttons */
+
+  .hero-social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    min-width: 0;
+    min-height: 40px;
+
+    gap: 0;
+
+    padding: 11px 8px;
+
+    border-radius: 8px;
+
+    background: rgba(255, 255, 255, 0.025);
+
+    border: 1px solid rgba(232, 201, 145, 0.38);
+
+    font-size: 0;
+  }
+
+  /* Hide social labels and external arrows */
+
+  .hero-social .nav-label,
+  .hero-social span[aria-hidden] {
+    display: none;
+  }
+
+  .hero-social svg {
+    display: block;
+
+    width: 17px;
+    height: 17px;
+
+    flex-shrink: 0;
+  }
+
+  /* Statistics layout */
+
+  .hero-stats {
+    display: grid;
+
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    width: 100%;
+
+    gap: 7px;
+  }
+
+  .hero-stat-card {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+
+    gap: 5px;
+
+    padding: 13px 4px;
+
+    border-radius: 10px;
+
+    text-align: center;
+  }
+
+  .hero-stat-value {
+    font-size: clamp(16px, 5cqw, 24px);
+
+    transform-origin: center;
+  }
+
+  .hero-stat-label {
+    font-size: clamp(7px, 2cqw, 10px);
+
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+
+    text-align: center;
+  }
+}
+
+/* =========================================================
+   13. TABLET CODE HEIGHT
    ========================================================= */
 
 @container (max-width: 900px) {
-  .hero-actions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    gap: 10px;
-    margin-bottom: 18px;
-  }
-
-  .hero-button {
-    padding: 12px 8px;
-    font-size: 12px;
-  }
-
-  .hero-social {
-    font-size: 12px;
-  }
 
   .editor-code {
     height: 135px;
   }
 
-  .hero-stat-card {
-    padding: 13px 10px;
+}
+
+/* =========================================================
+   13.1 TABLET-SPECIFIC HERO ADJUSTMENTS
+   ========================================================= */
+
+@media (650px < width < 1152px) {
+
+  /* Portrait bottom fade */
+
+  .portrait-frame > .portrait {
+    --portrait-fade-height: 14%;
+
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      black calc(100% - var(--portrait-fade-height)),
+      transparent 100%
+    );
+
+    mask-image: linear-gradient(
+      to bottom,
+      black calc(100% - var(--portrait-fade-height)),
+      transparent 100%
+    );
   }
 
-  .hero-stat-label {
-    font-size: 9px;
-    letter-spacing: 0.03em;
+  /* Action row */
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    width: 100%;
+
+    gap: clamp(8px, 1.8cqw, 18px);
+
+    margin-bottom: 18px;
   }
 
-  .portrait-frame {
-    right: 0;
+  /* Explore Projects and Download Résumé */
+
+  .hero-button {
+    flex: 0 0 auto;
+
+    width: fit-content;
+    min-width: 0;
+    min-height: 40px;
+
+    padding: 11px clamp(12px, 2cqw, 22px);
+
+    font-size: clamp(11px, 1.65cqw, 14px);
+    font-weight: 700;
+
+    line-height: 1.3;
+    white-space: nowrap;
+
+    border-radius: 9px;
+
+    gap: 6px;
+  }
+
+  /* Restore social links */
+
+  .hero-social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 auto;
+
+    width: auto;
+    min-width: 0;
+    min-height: 40px;
+
+    padding: 8px 3px;
+
+    gap: 5px;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+
+    font-family: var(--font-code), monospace;
+    font-size: clamp(10px, 1.5cqw, 13px);
+    font-weight: 500;
+
+    color: #dedbd5;
+
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  /* Social icons */
+
+  .hero-social svg {
+    width: clamp(15px, 2cqw, 18px);
+    height: clamp(15px, 2cqw, 18px);
+
+    flex-shrink: 0;
+  }
+
+  /* Restore external link arrows and labels */
+
+  .hero-social .nav-label,
+  .hero-social span[aria-hidden] {
+    display: inline-block;
+  }
+
+  /* Social hover */
+
+  .hero-social:hover {
+    color: var(--champagne);
   }
 }
 
 /* =========================================================
-   13. MOBILE SPLIT HERO
+   14. MOBILE SPLIT HERO
    ========================================================= */
 
 @media (max-width: 650px) {
-  .hero-wrap {
-    display: grid;
 
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto auto;
-  }
+  .hero-intro { padding-bottom: 3%; }
 
-  .hero-intro {
-    grid-column: 1;
-    grid-row: 1;
-
-    width: 60%;
-
-    padding-top: 8%;
-    padding-bottom: 3%;
-  }
+  /* Availability badge */
 
   .availability-badge {
     gap: 6px;
 
-    margin-bottom: 15px;
+    margin-bottom: 14px;
     padding: 6px 9px;
 
     font-size: clamp(8px, 2.1cqw, 10px);
@@ -869,52 +1263,58 @@
     height: 6px;
   }
 
+  /* Name */
+
   .hero-intro h1 {
-    font-size: 6cqw;
+    font-size: 7.2cqw;
     line-height: 1.05;
   }
+
+  /* Designation */
 
   .role {
     margin: 10px 0 7px;
 
-    font-size: clamp(13px, 3.6cqw, 17px);
+    font-size: clamp(9px, 2cqw, 12px);
 
     line-height: 1.35;
+    letter-spacing: 0.02em;
+
+    text-wrap: pretty;
   }
+
+  /* Description */
 
   .hero-description {
-    font-size: clamp(11px, 3cqw, 14px);
+    font-size: clamp(7.5px, 1.8cqw, 10px);
 
     line-height: 1.5;
+    letter-spacing: 0.01em;
+
+    text-wrap: pretty;
   }
 
-  /* Responsive portrait */
-
-  .portrait-frame {
-    grid-column: 1;
-    grid-row: 1 / 4;
-
-    top: 0;
-    right: 0;
-    bottom: 0;
-
-    width: 40%;
-  }
-
-  .portrait {
-    width: 200%;
-    height: 176%;
-  }
-
-  /* Mobile terminal */
+  /* =======================================================
+     MOBILE TERMINAL
+     ======================================================= */
 
   .editor {
-    display: contents;
+
+    position: relative;
+
+    background: linear-gradient(
+      135deg,
+      #151516,
+      #101011
+    );
+
+    border-radius: 12px;
+
+    overflow: visible;
   }
 
   .editor-header {
-    grid-column: 1;
-    grid-row: 2;
+    flex-shrink: 0;
 
     height: 34px;
 
@@ -938,7 +1338,7 @@
   .editor-tab {
     gap: 5px;
 
-    padding: 0 8px;
+    padding: 0 5px;
 
     font-size: 10px;
   }
@@ -947,23 +1347,26 @@
     font-size: 9px;
   }
 
+  /* Terminal code */
+
   .editor-code {
-    grid-column: 1;
-    grid-row: 3;
+    flex-shrink: 0;
 
     width: 100%;
-    height: 145px;
+    height: clamp(92px, 145cqw - 318px, 145px);
 
     margin: 0;
     padding: 12px 3%;
 
-    background: #101011;
+    background: transparent;
 
     mask-image: none;
   }
 
   .editor-code pre {
     width: 60%;
+
+    height: 100%;
 
     font-size: clamp(8px, 2.3cqw, 11px);
 
@@ -974,102 +1377,31 @@
       black 65%,
       transparent 100%
     );
-
-    height: 100%;
   }
 
   .editor-code .line::before {
     width: 1.8em;
     margin-right: 0.8em;
   }
-
-  /* Mobile actions */
-
-  .hero-panel {
-    grid-column: 1;
-    grid-row: 4;
-
-    width: 100%;
-
-    padding: 15px 4% 22px;
-
-    background: linear-gradient(
-      135deg,
-      #151516,
-      #101011
-    );
-
-    border-top: 1px solid rgba(232, 201, 145, 0.12);
-  }
-
-  .hero-actions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    gap: 10px;
-
-    margin-bottom: 16px;
-  }
-
-  .hero-button {
-    padding: 12px 5px;
-
-    gap: 5px;
-
-    font-size: clamp(10px, 3cqw, 14px);
-
-    border-radius: 8px;
-  }
-
-  .hero-social {
-    padding: 8px 3px;
-    font-size: 12px;
-  }
-
-  .hero-social svg {
-    width: 15px;
-    height: 15px;
-  }
-
-  /* Mobile statistics */
-
-  .hero-stats {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-
-    gap: 7px;
-  }
-
-  .hero-stat-card {
-    align-items: center;
-
-    gap: 5px;
-
-    padding: 13px 4px;
-
-    border-radius: 10px;
-
-    text-align: center;
-  }
-
-  .hero-stat-value {
-    font-size: clamp(16px, 5cqw, 24px);
-
-    transform-origin: center;
-  }
-
-  .hero-stat-label {
-    font-size: clamp(7px, 2cqw, 10px);
-
-    line-height: 1.5;
-    letter-spacing: 0.02em;
-  }
 }
 
 /* =========================================================
-   14. REDUCED MOTION
+   15. REDUCED MOTION ACCESSIBILITY
    ========================================================= */
 
+@container (max-width: 294px) {
+  .editor-header { gap: 4px; padding-inline: 5px; }
+  .editor-controls { gap: 2px; }
+  .editor-code { height: 82px; }
+  .hero-description { line-height: 1.4; }
+  .editor-tab { padding-inline: 2px; gap: 3px; }
+  .hero-actions { grid-template-columns: 1fr 1fr 32px 32px; gap: 4px; }
+  .hero-social { width: 32px; padding-inline: 4px; }
+  .hero-button { padding-inline: 1px; font-size: 8.5px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+
   .availability-dot::after,
   .hero-button::before,
   .hero-stat-card::after {
@@ -1095,6 +1427,26 @@
   .hero-stat-card:hover .hero-stat-value,
   .hero-social:hover svg,
   .hero-social:hover span {
+    transform: none;
+  }
+
+  .hero-intro h1,
+  .hero-intro h1 span {
+    transition: none;
+  }
+
+  .hero-intro h1:hover,
+  .hero-intro h1.is-touch-active {
+    transform: none;
+  }
+
+  .hero-intro h1:hover span,
+  .hero-intro h1.is-touch-active span {
+    animation: none;
+  }
+
+  .hero-stat-card.is-touch-active,
+  .hero-stat-card.is-touch-active .hero-stat-value {
     transform: none;
   }
 }

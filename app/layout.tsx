@@ -7,6 +7,8 @@ import {
   JetBrains_Mono,
 } from "next/font/google";
 
+import SmoothScroll from "./SmoothScroll";
+
 import "./style.css";
 
 const bodoni = Bodoni_Moda({
@@ -77,7 +79,11 @@ export default function RootLayout({
       `}
     >
       <body>
-        {/* Galaxy background */}
+        {/* Universal smooth scrolling */}
+
+        <SmoothScroll />
+
+        {/* Animated galaxy background */}
 
         <div
           className="galaxy-background"

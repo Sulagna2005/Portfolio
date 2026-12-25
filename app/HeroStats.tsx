@@ -15,19 +15,127 @@ type AnimatedNumberProps = {
   value: number | null;
 };
 
+type DecodedTextProps = {
+  text: string;
+};
+
+function DecodedText({ text }: DecodedTextProps) {
+  const [displayText, setDisplayText] = useState(text);
+  const textRef = useRef<HTMLSpanElement>(null);
+  const hasAnimated = useRef(false);
+
+  useEffect(() => {
+    const element = textRef.current;
+
+    if (!element || hasAnimated.current) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reducedMotion) {
+      setDisplayText(text);
+      hasAnimated.current = true;
+      return;
+    }
+
+    let animationFrame = 0;
+
+    const duration = 1400;
+    const charRefreshInterval = 60;
+
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&@X01";
+
+    function getRandomChar(): string {
+      return chars[Math.floor(Math.random() * chars.length)];
+    }
+
+    function startAnimation() {
+      const startTime = performance.now();
+      let lastRefreshTime = startTime;
+
+      function animate(currentTime: number) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+
+        const timeSinceRefresh = currentTime - lastRefreshTime;
+
+        if (timeSinceRefresh >= charRefreshInterval) {
+          const resolvedCount = Math.floor(progress * text.length);
+
+          let result = "";
+
+          for (let i = 0; i < text.length; i++) {
+            if (text[i] === " ") {
+              result += " ";
+            } else if (i < resolvedCount) {
+              result += text[i];
+            } else {
+              result += getRandomChar();
+            }
+          }
+
+          setDisplayText(result);
+          lastRefreshTime = currentTime;
+        }
+
+        if (progress < 1) {
+          animationFrame = requestAnimationFrame(animate);
+        } else {
+          setDisplayText(text);
+          hasAnimated.current = true;
+        }
+      }
+
+      animationFrame = requestAnimationFrame(animate);
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !hasAnimated.current) {
+          startAnimation();
+          observer.disconnect();
+        }
+      },
+      {
+        threshold: 0.1,
+      }
+    );
+
+    observer.observe(element);
+
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(animationFrame);
+    };
+  }, [text]);
+
+  return (
+    <span
+      ref={textRef}
+      className="hero-stat-value"
+      aria-label={text}
+    >
+      {displayText}
+    </span>
+  );
+}
+
 function AnimatedNumber({
   value,
 }: AnimatedNumberProps) {
   const [displayValue, setDisplayValue] =
-    useState(0);
+    useState(value ?? 0);
 
   const numberRef =
     useRef<HTMLSpanElement>(null);
 
+  const hasAnimated = useRef(false);
+
   useEffect(() => {
     const element = numberRef.current;
 
-    if (!element || value === null) return;
+    if (!element || value === null || hasAnimated.current) return;
 
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -35,6 +143,7 @@ function AnimatedNumber({
 
     if (reducedMotion) {
       setDisplayValue(value);
+      hasAnimated.current = true;
       return;
     }
 
@@ -63,6 +172,8 @@ function AnimatedNumber({
         if (progress < 1) {
           animationFrame =
             requestAnimationFrame(animate);
+        } else {
+          hasAnimated.current = true;
         }
       }
 
@@ -72,13 +183,13 @@ function AnimatedNumber({
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting && !hasAnimated.current) {
           startAnimation();
           observer.disconnect();
         }
       },
       {
-        threshold: 0.25,
+        threshold: 0.1,
       }
     );
 
@@ -112,9 +223,7 @@ export default function HeroStats({
       {/* SIH Achievement */}
 
       <div className="hero-stat-card hero-achievement">
-        <span className="hero-stat-value">
-          SIH ’26
-        </span>
+        <DecodedText text="SIH '26" />
 
         <span className="hero-stat-label">
           Internal Finalist

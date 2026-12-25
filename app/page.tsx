@@ -2,7 +2,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { codeToHtml } from "shiki";
 
-import BackToTop from "./BackToTop";
 import Activity from "./Activity";
 import Hero from "./Hero";
 import Nav from "./Nav";
@@ -449,7 +448,14 @@ export default async function Page() {
             developed by Sulagna Bhattacharya
           </span>
 
-          <BackToTop />
+          <a
+            href="#home"
+            className="back-to-top"
+            aria-label="Back to top"
+          >
+            Back to top
+            <span aria-hidden="true">↑</span>
+          </a>
         </div>
       </footer>
     </>
