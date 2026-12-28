@@ -71,6 +71,8 @@ export default function Nav() {
 
   const [floating, setFloating] = useState(false);
 
+  const [idleHidden, setIdleHidden] = useState(false);
+
   const navRef = useRef<HTMLElement>(null);
 
   const indicatorRef =
@@ -83,6 +85,12 @@ export default function Nav() {
   const tapRef = useRef(0);
 
   const floatingRef = useRef(false);
+
+  const idleTimeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  
+  const idleHiddenRef = useRef(false);
+
+  const NAV_IDLE_DELAY = 5000;
 
   useEffect(() => {
     const nav = navRef.current;
@@ -133,8 +141,11 @@ export default function Nav() {
         floatingRef.current = true;
 
         setFloating(true);
+        setIdleHidden(false);
 
         layoutDirty = true;
+        
+        startIdleTimer();
       }
 
       if (
@@ -144,9 +155,46 @@ export default function Nav() {
         floatingRef.current = false;
 
         setFloating(false);
+        setIdleHidden(false);
+        
+        clearIdleTimer();
 
         layoutDirty = true;
       }
+    }
+
+    /* =====================================================
+       IDLE HIDING MANAGEMENT
+       ===================================================== */
+
+    function clearIdleTimer() {
+      if (idleTimeoutRef.current) {
+        clearTimeout(idleTimeoutRef.current);
+        idleTimeoutRef.current = undefined;
+      }
+    }
+
+    function startIdleTimer() {
+      clearIdleTimer();
+
+      if (!floatingRef.current) return;
+
+      idleTimeoutRef.current = setTimeout(() => {
+        if (floatingRef.current) {
+          setIdleHidden(true);
+          idleHiddenRef.current = true;
+        }
+      }, NAV_IDLE_DELAY);
+    }
+
+    function showNavbar() {
+      if (!floatingRef.current) return;
+      
+      if (idleHiddenRef.current) {
+        setIdleHidden(false);
+        idleHiddenRef.current = false;
+      }
+      startIdleTimer();
     }
 
     /* =====================================================
@@ -438,6 +486,8 @@ export default function Nav() {
       scrollDirty = true;
 
       scheduleAnimation();
+      
+      showNavbar();
     }
 
     function handleScrollEnd() {
@@ -459,6 +509,8 @@ export default function Nav() {
       }
 
       scheduleAnimation();
+      
+      showNavbar();
     }
 
     /* =====================================================
@@ -503,6 +555,41 @@ export default function Nav() {
       handleTap
     );
 
+    nav.addEventListener(
+      "pointermove",
+      showNavbar,
+      { passive: true }
+    );
+
+    nav.addEventListener(
+      "pointerenter",
+      showNavbar,
+      { passive: true }
+    );
+
+    window.addEventListener(
+      "pointermove",
+      showNavbar,
+      { passive: true }
+    );
+
+    window.addEventListener(
+      "touchstart",
+      showNavbar,
+      { passive: true }
+    );
+
+    window.addEventListener(
+      "keydown",
+      showNavbar,
+      { passive: true }
+    );
+
+    nav.addEventListener(
+      "focusin",
+      showNavbar
+    );
+
     motionPreference.addEventListener(
       "change",
       handleResize
@@ -520,6 +607,8 @@ export default function Nav() {
     return () => {
       cancelAnimationFrame(frame);
 
+      clearIdleTimer();
+
       observer.disconnect();
 
       window.removeEventListener(
@@ -535,6 +624,21 @@ export default function Nav() {
       window.removeEventListener(
         "scrollend",
         handleScrollEnd
+      );
+
+      window.removeEventListener(
+        "pointermove",
+        showNavbar
+      );
+
+      window.removeEventListener(
+        "touchstart",
+        showNavbar
+      );
+
+      window.removeEventListener(
+        "keydown",
+        showNavbar
       );
 
       nav.removeEventListener(
@@ -557,6 +661,10 @@ export default function Nav() {
           floating
             ? "nav-floating"
             : "nav-header"
+        }${
+          floating && idleHidden
+            ? " is-idle"
+            : ""
         }`}
         aria-label="Main navigation"
       >

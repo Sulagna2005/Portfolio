@@ -1,10 +1,11 @@
-import fs from "node:fs";
+﻿import fs from "node:fs";
 import path from "node:path";
 import { codeToHtml } from "shiki";
 
 import Activity from "./Activity";
 import Hero from "./Hero";
 import Nav from "./Nav";
+import About from "./About";
 import { Grades, Email, Sign } from "./widgets";
 import projects from "./projects.json";
 
@@ -51,31 +52,7 @@ export default async function Page() {
             02. ABOUT ME
         ======================================== */}
 
-        <section id="about">
-          <div className="wrap split">
-
-            <h2>About Me</h2>
-
-            <div>
-              <p>
-                I'm Sulagna Bhattacharya, a Computer Science
-                undergraduate specialising in Artificial
-                Intelligence and Machine Learning. I enjoy
-                breaking down complex problems, understanding
-                how systems work, and turning ideas into
-                practical software.
-              </p>
-
-              <p>
-                With a growing interest in software engineering
-                and full-stack development, I'm looking for
-                opportunities to build meaningful products,
-                collaborate with others, and grow as a developer.
-              </p>
-            </div>
-
-          </div>
-        </section>
+        <About />
 
         {/* ========================================
             03. GITHUB ACTIVITY
@@ -88,7 +65,7 @@ export default async function Page() {
               Open Source
             </span>
 
-            <h2>GitHub Activity</h2>
+            <h2 className="section-title"><span>GitHub Activity</span></h2>
 
             <Activity />
 
@@ -102,7 +79,7 @@ export default async function Page() {
         <section id="projects">
           <div className="wrap">
 
-            <h2>Featured Projects</h2>
+            <h2 className="section-title"><span>Featured Projects</span></h2>
 
             {[
               "Individual",
@@ -225,7 +202,7 @@ export default async function Page() {
         <section id="skills">
           <div className="wrap split">
 
-            <h2>Technical Skills</h2>
+            <h2 className="section-title"><span>Technical Skills</span></h2>
 
             <div>
               {[
@@ -252,7 +229,7 @@ export default async function Page() {
         <section id="experience">
           <div className="wrap split">
 
-            <h2>Experience</h2>
+            <h2 className="section-title"><span>Experience</span></h2>
 
             <details>
 
@@ -286,7 +263,7 @@ export default async function Page() {
         <section id="education">
           <div className="wrap split">
 
-            <h2>Education</h2>
+            <h2 className="section-title"><span>Education</span></h2>
 
             <div>
 
@@ -342,7 +319,7 @@ export default async function Page() {
         <section id="achievements">
           <div className="wrap split">
 
-            <h2>Hackathons &amp; Achievements</h2>
+            <h2 className="section-title"><span>Hackathons &amp; Achievements</span></h2>
 
             <div>
 
@@ -381,10 +358,16 @@ export default async function Page() {
         <section id="contact">
           <div className="wrap">
 
-            <h2>
-              You’ve seen my work.
+            <h2 className="section-title">`n
+
+              <span>`n
+
+                You’ve seen my work.
               <br />
-              Now let’s talk.
+              Now let’s talk.`n
+
+              </span>`n
+
             </h2>
 
             <p>

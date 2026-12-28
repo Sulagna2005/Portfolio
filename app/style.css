@@ -48,6 +48,8 @@ body {
   font-size: 17px;
   line-height: 1.65;
 
+  font-variant-numeric: slashed-zero;
+
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -336,7 +338,8 @@ footer::after {
 }
 
 main > section {
-  padding: clamp(48px, 5.8vw, 90px) 0;
+  --section-inset-block: clamp(20px, 2.4cqw, 36px);
+  padding: var(--section-inset-block) 0;
 }
 
 /* =========================================================
@@ -578,13 +581,125 @@ p {
   margin: 0;
 }
 
+/* Unified section title class matching Hero name sizing */
+.section-title {
+  position: relative;
+  
+  font-family: var(--font-hero), Georgia, serif;
+  font-weight: 800;
+
+  line-height: 1.05;
+  letter-spacing: -0.065em;
+
+  width: fit-content;
+  max-width: 100%;
+
+  cursor: default;
+
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Desktop/tablet sizing - matches Hero exactly */
+@media (min-width: 651px) {
+  .section-title {
+    font-size: 6cqw;
+  }
+}
+
+/* Mobile sizing - matches Hero exactly */
+@media (max-width: 650px) {
+  .section-title {
+    font-size: 7.2cqw;
+  }
+}
+
+.section-title span {
+  display: block;
+
+  width: fit-content;
+
+  font: inherit;
+  letter-spacing: inherit;
+
+  white-space: nowrap;
+
+  background-color: var(--card-text);
+
+  background-image: linear-gradient(
+    114deg,
+    transparent 43%,
+    rgba(255, 255, 255, 0.4) 50%,
+    transparent 57%
+  );
+
+  background-size: 300% 100%;
+  background-position: 100% center;
+  background-repeat: no-repeat;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+
+  transition: background-color 0.35s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .section-title:hover {
+    transform: translateY(-3px);
+  }
+
+  .section-title:hover span {
+    background-color: #d4af73;
+
+    animation: nameShine 0.7s ease forwards;
+  }
+}
+
+/* Touch-triggered animation */
+.section-title.is-touch-active {
+  transform: translateY(-3px);
+}
+
+.section-title.is-touch-active span {
+  background-color: #d4af73;
+
+  animation: nameShine 0.7s ease forwards;
+}
+
 h2 {
-  font-family: var(--font-editorial), Georgia, serif;
+  font-family: var(--font-hero), Georgia, serif;
   font-size: clamp(42px, 5vw, 72px);
-  font-weight: 700;
+  font-weight: 800;
 
   line-height: 1.05;
   letter-spacing: -0.055em;
+
+  width: fit-content;
+  max-width: 100%;
+
+  cursor: default;
+}
+
+h2 span {
+  display: inline;
+
+  background-color: var(--card-text);
+
+  background-image: linear-gradient(
+    114deg,
+    transparent 43%,
+    rgba(255, 255, 255, 0.4) 50%,
+    transparent 57%
+  );
+
+  background-size: 300% 100%;
+  background-position: 100% center;
+  background-repeat: no-repeat;
+
+  -webkit-background-clip: text;
+  background-clip: text;
 }
 
 .split h2 {
@@ -843,6 +958,25 @@ em {
       translateY(0)
       scale(1);
   }
+}
+
+/* =========================================================
+   FLOATING NAVBAR IDLE HIDING
+   ========================================================= */
+
+.nav-floating.is-idle {
+  opacity: 0 !important;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(16px) !important;
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease !important;
+}
+
+.nav-floating:focus-within {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: translateX(-50%) translateY(0) !important;
 }
 
 .nav-floating a {
@@ -1104,19 +1238,8 @@ article > * {
 }
 
 /* =========================================================
-   12. ABOUT ME
+   12. ABOUT ME - See about.css
    ========================================================= */
-
-#about p {
-  font-size: clamp(17px, 1.5vw, 22px);
-
-  line-height: 1.75;
-  letter-spacing: -0.02em;
-}
-
-#about p:last-child {
-  margin-bottom: 0;
-}
 
 /* =========================================================
    13. GITHUB ACTIVITY
@@ -1885,7 +2008,8 @@ footer .wrap {
   }
 
   main > section {
-    padding: 38px 0;
+    --section-inset-block: clamp(16px, 3.6cqw, 28px);
+    padding: var(--section-inset-block) 0;
   }
 
   main > header,
@@ -2012,12 +2136,7 @@ footer .wrap {
   height: 18px;
 }
 
-  /* About */
-
-  #about p {
-    font-size: 16px;
-    line-height: 1.75;
-  }
+  /* About - removed mobile overrides, see about.css */
 
   /* GitHub activity */
 
@@ -2220,5 +2339,38 @@ footer .wrap {
   .floating-nav a:hover .nav-label,
   .floating-nav a:active .nav-label {
     transform: none;
+  }
+}
+
+
+/* Additional reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .nav-header,
+  .nav-floating {
+    animation: none;
+  }
+
+  .nav-floating.is-idle {
+    transform: translateX(-50%);
+    transition: opacity 0.2s ease;
+  }
+
+  .nav-floating:not(.is-idle) {
+    transition: opacity 0.15s ease;
+  }
+
+  h2,
+  h2 span {
+    transition: none;
+  }
+
+  h2:hover,
+  h2.is-touch-active {
+    transform: none;
+  }
+
+  h2:hover span,
+  h2.is-touch-active span {
+    animation: none;
   }
 }

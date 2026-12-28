@@ -20,7 +20,11 @@ export default function HeroTouch() {
       document.querySelectorAll(".hero-stat-card")
     ) as HTMLElement[];
 
-    const targets = [heroName, ...statCards].filter(
+    const sectionHeadings = Array.from(
+      document.querySelectorAll(".section-title, .about-heading")
+    ) as HTMLElement[];
+
+    const targets = [heroName, ...statCards, ...sectionHeadings].filter(
       Boolean
     ) as HTMLElement[];
 
@@ -88,8 +92,12 @@ export default function HeroTouch() {
 
     function handlePointerUp(event: PointerEvent) {
       const target = event.currentTarget as HTMLElement;
-      removeActive(target);
       pointerStarts.delete(event.pointerId);
+      
+      // Allow 700ms for nameShine animation to complete
+      setTimeout(() => {
+        removeActive(target);
+      }, 700);
     }
 
     function handlePointerCancel(event: PointerEvent) {

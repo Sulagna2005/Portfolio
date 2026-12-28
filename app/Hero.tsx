@@ -1,5 +1,6 @@
 import { getGitHubActivity } from "./Activity";
 import HeroStats from "./HeroStats";
+import About from "./About";
 import HeroTouch from "./HeroTouch";
 
 import "./hero.css";

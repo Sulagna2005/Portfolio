@@ -998,15 +998,16 @@
     min-height: 40px;
 
     padding: 10px clamp(
-      2px,
-      calc(8cqw - 20px),
-      10px
+      3px,
+      calc(5cqw - 14px),
+      8px
     );
 
-    gap: 4px;
+    gap: clamp(3px, 1cqw, 5px);
 
-    font-size: clamp(9px, 2.5vw, 12px);
-    line-height: 1.3;
+    font-size: clamp(8px, 2vw, 10px);
+    font-weight: 700;
+    line-height: 1.2;
 
     border-radius: 8px;
 
@@ -1014,11 +1015,21 @@
     white-space: nowrap;
   }
 
-  /* Hide button arrows */
+  /* Show button arrows with proper sizing */
 
   .button-arrow,
   .download-arrow {
-    display: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 1;
+    font-size: clamp(9px, 2.2cqw, 12px);
+  }
+
+  .hero-primary,
+  .hero-secondary {
+    gap: clamp(3px, 1.2cqw, 6px);
   }
 
   /* GitHub and LinkedIn icon buttons */
